@@ -5,6 +5,7 @@ const { test } = require("node:test");
 const html = readFileSync("public/index.html", "utf8");
 const css = readFileSync("public/styles.css", "utf8");
 const app = readFileSync("public/app.js", "utf8");
+const arrays = readFileSync("public/arrays.js", "utf8");
 const feed = readFileSync("public/feed.js", "utf8");
 const videoData = readFileSync("public/video-data.js", "utf8");
 const karaoke = readFileSync("public/karaoke.js", "utf8");
@@ -28,6 +29,11 @@ test("public page is a module-driven karaoke feed shell", () => {
 
 test("feed code loads only configured videos from JSON", () => {
   assert.match(app, /loadVideoLibrary\("\/videos\.json"\)/);
+  assert.match(app, /import \{ shuffled \} from "\.\/arrays\.js"/);
+  assert.match(app, /const videos = shuffled\(library\.videos\)/);
+  assert.match(arrays, /export function shuffled\(items\)/);
+  assert.match(arrays, /const copy = \[\.\.\.items\]/);
+  assert.match(arrays, /Math\.floor\(Math\.random\(\) \* \(index \+ 1\)\)/);
   assert.match(feed, /createVideoCard\(template, video, index\)/);
   assert.match(feed, /IntersectionObserver/);
   assert.match(feed, /let muted = false/);

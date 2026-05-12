@@ -979,6 +979,295 @@
         "languageCode": "eng",
         "text": "Somebody once told me the world is gonna roll me. I ain't the sharpest tool in the shed. She was, she was, she was looking, looking, looking a little confused. She was looking kind of dumb with her finger and her thumb in the shape of an L on her forehead. I ain't the sharpest tool in the shed. And I say, \"Hey, hey, hey now, now. Hey now, now.\" I said, \"Hey, you're an all star.\" And I say, \"Hey, hey, hey now, now. Hey now, now.\" I said, \"Hey, you're an all star.\""
       }
+    },
+    {
+      "id": "dancing-funeral-coffin",
+      "title": "Dancing Funeral Coffin",
+      "artist": "Piko12345",
+      "source": {
+        "type": "youtube",
+        "youtubeId": "dHER3Vc9GBI"
+      },
+      "poster": "https://i.ytimg.com/vi/dHER3Vc9GBI/hqdefault.jpg",
+      "loopDuration": 58,
+      "tags": [
+        "astronomia",
+        "karaoke",
+        "shorts"
+      ],
+      "theme": {
+        "primary": "#ff2f7d",
+        "secondary": "#ffe600",
+        "accent": "#34f5c5",
+        "backdrop": "#07070a",
+        "animation": "slide"
+      },
+      "karaoke": {
+        "cues": []
+      },
+      "transcript": {
+        "languageCode": "eng",
+        "text": ""
+      }
+    },
+    {
+      "id": "vitas-7th-element",
+      "title": "vitas - 7th element",
+      "artist": "jsann5360",
+      "source": {
+        "type": "youtube",
+        "youtubeId": "obstE9szqV0"
+      },
+      "poster": "https://i.ytimg.com/vi/obstE9szqV0/hqdefault.jpg",
+      "loopDuration": 4.739,
+      "tags": [
+        "karaoke",
+        "shorts"
+      ],
+      "theme": {
+        "primary": "#ff2f7d",
+        "secondary": "#ffe600",
+        "accent": "#34f5c5",
+        "backdrop": "#07070a",
+        "animation": "slide"
+      },
+      "karaoke": {
+        "cues": [
+          {
+            "start": 0.179,
+            "end": 4.739,
+            "text": "[outro jingle]",
+            "words": [
+              {
+                "text": "[outro jingle]",
+                "start": 0.179,
+                "end": 4.739
+              }
+            ]
+          }
+        ]
+      },
+      "transcript": {
+        "languageCode": "por",
+        "text": "[outro jingle]"
+      }
+    },
+    {
+      "id": "nyan-cat",
+      "title": "Nyan Cat",
+      "artist": "LaurenAHancock",
+      "source": {
+        "type": "youtube",
+        "youtubeId": "QEAnXl2_4Yc"
+      },
+      "poster": "https://i.ytimg.com/vi/QEAnXl2_4Yc/hqdefault.jpg",
+      "loopDuration": 3.339,
+      "tags": [
+        "karaoke",
+        "shorts"
+      ],
+      "theme": {
+        "primary": "#ff2f7d",
+        "secondary": "#ffe600",
+        "accent": "#34f5c5",
+        "backdrop": "#07070a",
+        "animation": "slide"
+      },
+      "karaoke": {
+        "cues": [
+          {
+            "start": 0.099,
+            "end": 3.339,
+            "text": "[outro jingle]",
+            "words": [
+              {
+                "text": "[outro jingle]",
+                "start": 0.099,
+                "end": 3.339
+              }
+            ]
+          }
+        ]
+      },
+      "transcript": {
+        "languageCode": "por",
+        "text": "[outro jingle]"
+      }
+    },
+    {
+      "id": "shooting-stars",
+      "title": "SHOOTING STARS",
+      "artist": "seanbrownskating",
+      "source": {
+        "type": "youtube",
+        "youtubeId": "2GFKb7Dz11E"
+      },
+      "poster": "https://i.ytimg.com/vi/2GFKb7Dz11E/hqdefault.jpg",
+      "loopDuration": 78.899,
+      "tags": [
+        "karaoke",
+        "shorts"
+      ],
+      "theme": {
+        "primary": "#ff2f7d",
+        "secondary": "#ffe600",
+        "accent": "#34f5c5",
+        "backdrop": "#07070a",
+        "animation": "pulse"
+      },
+      "karaoke": {
+        "cues": [
+          {
+            "start": 0,
+            "end": 36.119,
+            "text": "[upbeat music] [skateboard clattering] [upbeat music] [wind blowing] [upbeat music] [skateboard clattering] [upbeat music]",
+            "words": [
+              {
+                "text": "[upbeat music]",
+                "start": 0,
+                "end": 0.019
+              },
+              {
+                "text": "[skateboard clattering]",
+                "start": 0.019,
+                "end": 0.019
+              },
+              {
+                "text": "[upbeat music]",
+                "start": 0.019,
+                "end": 2.659
+              },
+              {
+                "text": "[wind blowing]",
+                "start": 2.659,
+                "end": 3.059
+              },
+              {
+                "text": "[upbeat music]",
+                "start": 3.059,
+                "end": 11.719
+              },
+              {
+                "text": "[skateboard clattering]",
+                "start": 12.159,
+                "end": 33.579
+              },
+              {
+                "text": "[upbeat music]",
+                "start": 33.579,
+                "end": 36.119
+              }
+            ]
+          },
+          {
+            "start": 40.84,
+            "end": 67.419,
+            "text": "Slayin' on more- [skateboard clattering] [upbeat music]",
+            "words": [
+              {
+                "text": "Slayin'",
+                "start": 40.84,
+                "end": 41.54
+              },
+              {
+                "text": "on",
+                "start": 41.779,
+                "end": 42.059
+              },
+              {
+                "text": "more-",
+                "start": 42.18,
+                "end": 42.619
+              },
+              {
+                "text": "[skateboard clattering]",
+                "start": 42.779,
+                "end": 65.299
+              },
+              {
+                "text": "[upbeat music]",
+                "start": 65.679,
+                "end": 67.419
+              }
+            ]
+          },
+          {
+            "start": 68.819,
+            "end": 74.9,
+            "text": "Slayin' on more blank. [skateboard clattering] What's up",
+            "words": [
+              {
+                "text": "Slayin'",
+                "start": 68.819,
+                "end": 69.339
+              },
+              {
+                "text": "on",
+                "start": 69.76,
+                "end": 70.019
+              },
+              {
+                "text": "more",
+                "start": 70.059,
+                "end": 70.36
+              },
+              {
+                "text": "blank.",
+                "start": 70.619,
+                "end": 71.279
+              },
+              {
+                "text": "[skateboard clattering]",
+                "start": 71.319,
+                "end": 74.619
+              },
+              {
+                "text": "What's",
+                "start": 74.659,
+                "end": 74.779
+              },
+              {
+                "text": "up",
+                "start": 74.799,
+                "end": 74.9
+              }
+            ]
+          },
+          {
+            "start": 74.959,
+            "end": 75.239,
+            "text": "guys?",
+            "words": [
+              {
+                "text": "guys?",
+                "start": 74.959,
+                "end": 75.239
+              }
+            ]
+          },
+          {
+            "start": 77.739,
+            "end": 78.899,
+            "text": "[laughing] [upbeat music]",
+            "words": [
+              {
+                "text": "[laughing]",
+                "start": 77.739,
+                "end": 77.759
+              },
+              {
+                "text": "[upbeat music]",
+                "start": 77.799,
+                "end": 78.899
+              }
+            ]
+          }
+        ]
+      },
+      "transcript": {
+        "languageCode": "eng",
+        "text": "[upbeat music] [skateboard clattering] [upbeat music] [wind blowing] [upbeat music] [skateboard clattering] [upbeat music] Slayin' on more- [skateboard clattering] [upbeat music] Slayin' on more blank. [skateboard clattering] What's up guys? [laughing] [upbeat music]"
+      }
     }
   ]
 }

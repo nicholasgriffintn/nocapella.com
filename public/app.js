@@ -1,4 +1,5 @@
 import { mountKaraokeFeed } from "./feed.js";
+import { shuffled } from "./arrays.js";
 import { loadVideoLibrary } from "./video-data.js";
 
 const elements = {
@@ -21,12 +22,14 @@ async function boot() {
       return;
     }
 
+    const videos = shuffled(library.videos);
+
     mountKaraokeFeed({
       feed: elements.feed,
       template: elements.template,
-      videos: library.videos,
+      videos,
       onActiveVideoChange(video, index) {
-        setStatus(`${index + 1}/${library.videos.length} - ${video.title}`);
+        setStatus(`${index + 1}/${videos.length} - ${video.title}`);
       },
     });
   } catch (error) {
