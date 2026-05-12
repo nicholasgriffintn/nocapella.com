@@ -4,9 +4,12 @@ const PLAYER_STATE = {
   PAUSED: 2,
   ENDED: 0,
 };
+const BEEP_FREQUENCY = 880;
+const BEEP_VOLUME = 0.28;
 
 let youtubeApiPromise;
 let playerIdCounter = 0;
+let audioContext;
 
 export function createKaraokeRenderer(stage) {
   const elements = {
@@ -28,7 +31,10 @@ export function createKaraokeRenderer(stage) {
     rafId: 0,
     youtubePlayer: null,
     playbackSession: 0,
+    muted: false,
     active: false,
+    lastSeconds: 0,
+    beepedWords: new Set(),
   };
 
   function load({ cues, media, sourceType, loopDuration, theme }) {
@@ -57,10 +63,18 @@ export function createKaraokeRenderer(stage) {
     resetLyrics();
   }
 
+  function pauseForMedia() {
+    cancelAnimationFrame(state.rafId);
+  }
+
   function restart() {
     state.playbackSession++;
     state.active = true;
     startSession(state.playbackSession, { reset: true });
+  }
+
+  function setMuted(muted) {
+    state.muted = muted;
   }
 
   function startSession(session, { reset }) {
@@ -75,6 +89,8 @@ export function createKaraokeRenderer(stage) {
       state.fallbackStartedAt = performance.now() - getSeconds() * 1000;
     }
 
+    state.lastSeconds = getSeconds();
+    state.beepedWords.clear();
     tick(session);
   }
 
@@ -92,7 +108,9 @@ export function createKaraokeRenderer(stage) {
           onStateChange(event) {
             if (session !== state.playbackSession || !state.active) return;
             if (event.data === PLAYER_STATE.PLAYING) startSession(session, { reset: false });
-            if (event.data === PLAYER_STATE.PAUSED || event.data === PLAYER_STATE.ENDED) stop();
+            if (event.data === PLAYER_STATE.PAUSED || event.data === PLAYER_STATE.ENDED) {
+              pauseForMedia();
+            }
           },
         },
       });
@@ -158,6 +176,24 @@ export function createKaraokeRenderer(stage) {
     }
   }
 
+  function playCensorBeeps(cue, cueIndex, seconds) {
+    if (!cue || state.muted) return;
+
+    for (const [wordIndex, word] of cue.words.entries()) {
+      const key = `${cueIndex}:${wordIndex}`;
+
+      if (
+        word.censored &&
+        !state.beepedWords.has(key) &&
+        seconds >= word.start &&
+        seconds <= word.end + 0.08
+      ) {
+        state.beepedWords.add(key);
+        playBeep(word.end - word.start);
+      }
+    }
+  }
+
   function renderCue(cueIndex, seconds) {
     const cue = state.cues[cueIndex];
     const nextCue = state.cues[cueIndex + 1] ?? state.cues[0];
@@ -181,7 +217,10 @@ export function createKaraokeRenderer(stage) {
     }
 
     elements.next.textContent = cue ? nextCue.text : "";
-    if (cue) renderWordProgress(seconds);
+    if (cue) {
+      renderWordProgress(seconds);
+      playCensorBeeps(cue, cueIndex, seconds);
+    }
   }
 
   function resetLyrics() {
@@ -192,6 +231,7 @@ export function createKaraokeRenderer(stage) {
     elements.base.replaceChildren();
     elements.fill.textContent = "";
     elements.next.textContent = "";
+    state.beepedWords.clear();
   }
 
   function tick(session) {
@@ -200,11 +240,14 @@ export function createKaraokeRenderer(stage) {
     cancelAnimationFrame(state.rafId);
 
     const seconds = getSeconds();
+    if (seconds < state.lastSeconds) state.beepedWords.clear();
+
     renderCue(findDisplayCue(seconds), seconds);
+    state.lastSeconds = seconds;
     state.rafId = requestAnimationFrame(() => tick(session));
   }
 
-  return { load, start, stop, restart };
+  return { load, start, stop, restart, setMuted };
 }
 
 function loadYouTubeApi() {
@@ -229,4 +272,40 @@ function loadYouTubeApi() {
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
+}
+
+function playBeep(durationSeconds) {
+  const context = getAudioContext();
+  if (!context) return;
+
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  const duration = Math.max(0, durationSeconds);
+  if (duration === 0) return;
+
+  const start = context.currentTime;
+  const end = start + duration;
+  const attackSeconds = Math.min(0.01, duration / 3);
+  const releaseSeconds = Math.min(0.03, duration / 3);
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = BEEP_FREQUENCY;
+  gain.gain.setValueAtTime(0, start);
+  gain.gain.linearRampToValueAtTime(BEEP_VOLUME, start + attackSeconds);
+  gain.gain.setValueAtTime(BEEP_VOLUME, Math.max(start + attackSeconds, end - releaseSeconds));
+  gain.gain.linearRampToValueAtTime(0, end);
+
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start(start);
+  oscillator.stop(end);
+}
+
+function getAudioContext() {
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) return null;
+
+  audioContext ??= new AudioContextConstructor();
+  if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+  return audioContext;
 }

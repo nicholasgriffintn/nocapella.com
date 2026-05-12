@@ -9,6 +9,7 @@ const arrays = readFileSync("public/arrays.js", "utf8");
 const feed = readFileSync("public/feed.js", "utf8");
 const feedReactions = readFileSync("public/feed-reactions.js", "utf8");
 const social = readFileSync("public/social.js", "utf8");
+const profanity = readFileSync("public/profanity.js", "utf8");
 const videoData = readFileSync("public/video-data.js", "utf8");
 const karaoke = readFileSync("public/karaoke.js", "utf8");
 const videos = JSON.parse(readFileSync("public/videos.json", "utf8"));
@@ -69,6 +70,15 @@ test("reloaded feed videos restart karaoke from the beginning", () => {
   assert.match(karaoke, /if \(session !== state\.playbackSession \|\| !state\.active\) return;/);
 });
 
+test("YouTube pause events keep karaoke lyrics ready for resume", () => {
+  assert.match(karaoke, /function pauseForMedia\(\) \{\s*cancelAnimationFrame\(state\.rafId\);\s*\}/);
+  assert.match(karaoke, /event\.data === PLAYER_STATE\.PLAYING\) startSession\(session, \{ reset: false \}\)/);
+  assert.match(
+    karaoke,
+    /event\.data === PLAYER_STATE\.PAUSED \|\| event\.data === PLAYER_STATE\.ENDED\) \{\s*pauseForMedia\(\);/
+  );
+});
+
 test("demo video entry keeps synced karaoke cues and theme configuration", () => {
   assert.equal(videos.version, 1);
   assert.ok(videos.videos.length >= 1);
@@ -96,6 +106,20 @@ test("karaoke renderer accepts per-video media, cues, and colours", () => {
   assert.match(css, /animation: lyricRise/);
   assert.match(css, /animation: lyricSwap/);
   assert.match(css, /animation: lyricPulse/);
+});
+
+test("karaoke censors profane words and plays timed beeps", () => {
+  assert.match(videoData, /import \{ censorLyricText, censorLyricToken, isProfaneLyricToken \}/);
+  assert.match(videoData, /text: censorLyricToken\(text\)/);
+  assert.match(videoData, /censored: isProfaneLyricToken\(text\)/);
+  assert.match(videoData, /text: censorLyricText\(/);
+  assert.match(profanity, /const CENSOR_TEXT = "\*\*\*\*"/);
+  assert.match(profanity, /export function censorLyricToken/);
+  assert.match(profanity, /PROFANITY_WORDS = new Set/);
+  assert.match(karaoke, /word\.censored/);
+  assert.match(karaoke, /playBeep\(word\.end - word\.start\)/);
+  assert.match(karaoke, /window\.AudioContext \|\| window\.webkitAudioContext/);
+  assert.match(feed, /renderer\.setMuted\(nextMuted\)/);
 });
 
 test("feed UI preserves vertical short-form framing and motion variants", () => {

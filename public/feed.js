@@ -124,6 +124,7 @@ function createVideoCard(template, video, index) {
       muteToggle.setAttribute("aria-pressed", String(!nextMuted));
       muteToggle.setAttribute("aria-label", nextMuted ? "Turn sound on" : "Turn sound off");
       media.setMuted(nextMuted);
+      renderer.setMuted(nextMuted);
     },
     replay() {
       media.replay();

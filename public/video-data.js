@@ -1,3 +1,5 @@
+import { censorLyricText, censorLyricToken, isProfaneLyricToken } from "./profanity.js";
+
 const DEFAULT_THEME = {
   primary: "#ff2f7d",
   secondary: "#ffe600",
@@ -95,11 +97,16 @@ function normaliseCues(cues) {
     .map((cue) => {
       const words = Array.isArray(cue.words)
         ? cue.words
-            .map((word) => ({
-              text: textOr(word.text, ""),
-              start: finiteNumber(word.start, 0),
-              end: finiteNumber(word.end, 0),
-            }))
+            .map((word) => {
+              const text = textOr(word.text, "");
+
+              return {
+                text: censorLyricToken(text),
+                censored: isProfaneLyricToken(text),
+                start: finiteNumber(word.start, 0),
+                end: finiteNumber(word.end, 0),
+              };
+            })
             .filter((word) => word.text && word.end > word.start)
         : [];
 
@@ -111,7 +118,7 @@ function normaliseCues(cues) {
       return {
         start,
         end,
-        text: textOr(cue.text, words.map((word) => word.text).join(" ")),
+        text: censorLyricText(textOr(cue.text, words.map((word) => word.text).join(" "))),
         words,
       };
     })
