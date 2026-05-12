@@ -11,7 +11,20 @@ pnpm dev
 
 ## Add a video
 
-Set your ElevenLabs key, then run the ingestion script with a local video file:
+Set your ElevenLabs key, then run the ingestion script with a YouTube URL or local video file.
+
+For YouTube Shorts, install `yt-dlp` first, then pass the URL:
+
+```bash
+ELEVENLABS_API_KEY=... pnpm video:add \
+  https://www.youtube.com/shorts/gqhO7zL2E78 \
+  --title "Kitchen Mic Drop" \
+  --artist "Nick" \
+  --tags "karaoke,duet,chaos" \
+  --animation bounce
+```
+
+For local files:
 
 ```bash
 ELEVENLABS_API_KEY=... pnpm video:add ./clip.mp4 \
@@ -23,8 +36,10 @@ ELEVENLABS_API_KEY=... pnpm video:add ./clip.mp4 \
 
 The script:
 
-- uploads the video to ElevenLabs Speech to Text using `scribe_v2` by default
-- copies the file into `public/videos/`
+- downloads YouTube URLs to a temp file with `yt-dlp` for transcription
+- uploads the video file to ElevenLabs Speech to Text using `scribe_v2` by default
+- stores YouTube URLs as YouTube embed sources in `public/videos.json`
+- copies local files into `public/videos/`
 - converts word timestamps into karaoke cue lines
 - appends or replaces the matching `id` in `public/videos.json`
 

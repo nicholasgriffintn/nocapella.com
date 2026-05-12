@@ -106,6 +106,7 @@ function createVideoCard(template, video, index) {
 
   const controller = {
     muted: true,
+    needsRestart: false,
     toggleMuteHandler: null,
     onToggleMute(handler) {
       controller.toggleMuteHandler = handler;
@@ -123,20 +124,29 @@ function createVideoCard(template, video, index) {
     replay() {
       media.replay();
       renderer.restart();
+      controller.needsRestart = false;
     },
     play({ muted }) {
       controller.setMuted(muted);
-      const playback = media.play();
 
-      if (playback?.restarted) {
+      if (controller.needsRestart) {
+        media.replay();
         renderer.restart();
+        controller.needsRestart = false;
       } else {
-        renderer.start();
+        const playback = media.play();
+
+        if (playback?.restarted) {
+          renderer.restart();
+        } else {
+          renderer.start();
+        }
       }
     },
     pause() {
       media.pause();
       renderer.stop();
+      controller.needsRestart = true;
     },
   };
 

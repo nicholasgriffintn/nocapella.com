@@ -46,23 +46,37 @@ async function copyVideoToPublic({ sourcePath, publicDirectory, id }) {
   };
 }
 
-function buildVideoEntry({ id, title, artist, copiedVideo, transcript, tags, theme }) {
+function buildVideoEntry({
+  id,
+  title,
+  artist,
+  source,
+  poster = "",
+  copiedVideo,
+  transcript,
+  tags,
+  theme,
+}) {
   const cues = buildKaraokeCues(transcript.words);
 
   if (cues.length === 0) {
     throw new Error("ElevenLabs returned no timed words for karaoke cues.");
   }
 
+  const videoSource =
+    source ||
+    {
+      type: "file",
+      src: copiedVideo.publicSrc,
+      mimeType: copiedVideo.mimeType,
+    };
+
   return {
     id,
     title,
     artist,
-    source: {
-      type: "file",
-      src: copiedVideo.publicSrc,
-      mimeType: copiedVideo.mimeType,
-    },
-    poster: "",
+    source: videoSource,
+    poster,
     loopDuration: cues[cues.length - 1].end,
     tags,
     theme: mergeTheme(theme),

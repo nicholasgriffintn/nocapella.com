@@ -363,17 +363,17 @@
       }
     },
     {
-      "id": "i-said-ooh-2",
-      "title": "I Said Ooh",
-      "artist": "NoCapella test cut",
+      "id": "heyyeyaaeyaaaeyaeyaa-but-it-s-all-star",
+      "title": "HEYYEYAAEYAAAEYAEYAA but it’s All Star",
+      "artist": "jonahpedro",
       "source": {
         "type": "youtube",
-        "youtubeId": "Eune-z_Zjww"
+        "youtubeId": "gqhO7zL2E78"
       },
-      "poster": "https://i.ytimg.com/vi/Eune-z_Zjww/hqdefault.jpg",
-      "loopDuration": 56.18,
+      "poster": "https://i.ytimg.com/vi/gqhO7zL2E78/hqdefault.jpg",
+      "loopDuration": 52.68,
       "tags": [
-        "ooh",
+        "allstar",
         "karaoke",
         "shorts"
       ],
@@ -387,340 +387,597 @@
       "karaoke": {
         "cues": [
           {
-            "start": 0.259,
-            "end": 2,
-            "text": "I said ooh-ooh",
+            "start": 0.539,
+            "end": 3.079,
+            "text": "Somebody once told me the world is",
             "words": [
               {
-                "text": "I",
-                "start": 0.259,
-                "end": 0.359
+                "text": "Somebody",
+                "start": 0.539,
+                "end": 1.319
               },
               {
-                "text": "said",
-                "start": 0.459,
-                "end": 0.68
+                "text": "once",
+                "start": 1.439,
+                "end": 1.699
               },
               {
-                "text": "ooh-ooh",
-                "start": 0.959,
-                "end": 2
-              }
-            ]
-          },
-          {
-            "start": 3.22,
-            "end": 5.839,
-            "text": "Come on, baby, turn the lights off",
-            "words": [
-              {
-                "text": "Come",
-                "start": 3.22,
-                "end": 3.46
+                "text": "told",
+                "start": 1.86,
+                "end": 2.059
               },
               {
-                "text": "on,",
-                "start": 3.5,
-                "end": 3.619
-              },
-              {
-                "text": "baby,",
-                "start": 3.679,
-                "end": 3.959
-              },
-              {
-                "text": "turn",
-                "start": 4.099,
-                "end": 4.319
+                "text": "me",
+                "start": 2.119,
+                "end": 2.2
               },
               {
                 "text": "the",
-                "start": 4.36,
-                "end": 4.46
+                "start": 2.299,
+                "end": 2.379
               },
               {
-                "text": "lights",
-                "start": 4.539,
-                "end": 5.019
+                "text": "world",
+                "start": 2.519,
+                "end": 2.919
               },
               {
-                "text": "off",
-                "start": 5.119,
-                "end": 5.839
+                "text": "is",
+                "start": 2.96,
+                "end": 3.079
               }
             ]
           },
           {
-            "start": 8,
-            "end": 9.179,
-            "text": "Ooh-ooh",
+            "start": 3.139,
+            "end": 5.4,
+            "text": "gonna roll me. I ain't the sharpest",
             "words": [
-              {
-                "text": "Ooh-ooh",
-                "start": 8,
-                "end": 9.179
-              }
-            ]
-          },
-          {
-            "start": 10.459,
-            "end": 12.479,
-            "text": "'Cause it's getting late",
-            "words": [
-              {
-                "text": "'Cause",
-                "start": 10.459,
-                "end": 10.719
-              },
-              {
-                "text": "it's",
-                "start": 10.76,
-                "end": 10.9
-              },
-              {
-                "text": "getting",
-                "start": 10.939,
-                "end": 11.519
-              },
-              {
-                "text": "late",
-                "start": 11.579,
-                "end": 12.479
-              }
-            ]
-          },
-          {
-            "start": 14.839,
-            "end": 16.359,
-            "text": "I said ooh-ooh",
-            "words": [
-              {
-                "text": "I",
-                "start": 14.839,
-                "end": 14.899
-              },
-              {
-                "text": "said",
-                "start": 15.039,
-                "end": 15.239
-              },
-              {
-                "text": "ooh-ooh",
-                "start": 15.619,
-                "end": 16.359
-              }
-            ]
-          },
-          {
-            "start": 17.6,
-            "end": 20.519,
-            "text": "I know you're gonna try to hang tough",
-            "words": [
-              {
-                "text": "I",
-                "start": 17.6,
-                "end": 17.639
-              },
-              {
-                "text": "know",
-                "start": 17.76,
-                "end": 17.94
-              },
-              {
-                "text": "you're",
-                "start": 18.02,
-                "end": 18.18
-              },
               {
                 "text": "gonna",
-                "start": 18.239,
-                "end": 18.539
+                "start": 3.139,
+                "end": 3.5
               },
               {
-                "text": "try",
-                "start": 18.639,
-                "end": 18.859
+                "text": "roll",
+                "start": 3.579,
+                "end": 3.839
               },
               {
-                "text": "to",
-                "start": 18.92,
-                "end": 19.02
+                "text": "me.",
+                "start": 3.859,
+                "end": 3.939
               },
               {
-                "text": "hang",
-                "start": 19.139,
-                "end": 19.439
+                "text": "I",
+                "start": 4.279,
+                "end": 4.339
               },
               {
-                "text": "tough",
-                "start": 19.559,
-                "end": 20.519
+                "text": "ain't",
+                "start": 4.42,
+                "end": 4.599
+              },
+              {
+                "text": "the",
+                "start": 4.659,
+                "end": 4.759
+              },
+              {
+                "text": "sharpest",
+                "start": 4.799,
+                "end": 5.4
               }
             ]
           },
           {
-            "start": 22.559,
-            "end": 23.619,
-            "text": "Ooh-ooh",
+            "start": 5.46,
+            "end": 8.019,
+            "text": "tool in the shed. She was, she",
             "words": [
               {
-                "text": "Ooh-ooh",
-                "start": 22.559,
-                "end": 23.619
+                "text": "tool",
+                "start": 5.46,
+                "end": 5.9
+              },
+              {
+                "text": "in",
+                "start": 6.059,
+                "end": 6.259
+              },
+              {
+                "text": "the",
+                "start": 6.359,
+                "end": 6.579
+              },
+              {
+                "text": "shed.",
+                "start": 6.659,
+                "end": 7.239
+              },
+              {
+                "text": "She",
+                "start": 7.44,
+                "end": 7.579
+              },
+              {
+                "text": "was,",
+                "start": 7.639,
+                "end": 7.819
+              },
+              {
+                "text": "she",
+                "start": 7.879,
+                "end": 8.019
               }
             ]
           },
           {
-            "start": 24.819,
-            "end": 26.979,
-            "text": "You shouldn't hesitate",
+            "start": 8.039,
+            "end": 10.3,
+            "text": "was, she was looking, looking, looking a",
             "words": [
               {
-                "text": "You",
-                "start": 24.819,
-                "end": 24.899
+                "text": "was,",
+                "start": 8.039,
+                "end": 8.039
               },
               {
-                "text": "shouldn't",
-                "start": 25,
-                "end": 25.439
+                "text": "she",
+                "start": 8.039,
+                "end": 8.039
               },
               {
-                "text": "hesitate",
-                "start": 25.5,
-                "end": 26.979
+                "text": "was",
+                "start": 8.099,
+                "end": 8.199
+              },
+              {
+                "text": "looking,",
+                "start": 8.699,
+                "end": 9.06
+              },
+              {
+                "text": "looking,",
+                "start": 9.22,
+                "end": 9.5
+              },
+              {
+                "text": "looking",
+                "start": 9.659,
+                "end": 10.159
+              },
+              {
+                "text": "a",
+                "start": 10.199,
+                "end": 10.3
               }
             ]
           },
           {
-            "start": 30.219,
-            "end": 35.819,
-            "text": "I had love to burn",
+            "start": 10.399,
+            "end": 11.899,
+            "text": "little confused.",
+            "words": [
+              {
+                "text": "little",
+                "start": 10.399,
+                "end": 10.699
+              },
+              {
+                "text": "confused.",
+                "start": 10.819,
+                "end": 11.899
+              }
+            ]
+          },
+          {
+            "start": 14.299,
+            "end": 15.979,
+            "text": "She was looking kind of dumb with",
+            "words": [
+              {
+                "text": "She",
+                "start": 14.299,
+                "end": 14.439
+              },
+              {
+                "text": "was",
+                "start": 14.539,
+                "end": 14.699
+              },
+              {
+                "text": "looking",
+                "start": 14.759,
+                "end": 15.099
+              },
+              {
+                "text": "kind",
+                "start": 15.179,
+                "end": 15.399
+              },
+              {
+                "text": "of",
+                "start": 15.439,
+                "end": 15.5
+              },
+              {
+                "text": "dumb",
+                "start": 15.579,
+                "end": 15.759
+              },
+              {
+                "text": "with",
+                "start": 15.819,
+                "end": 15.979
+              }
+            ]
+          },
+          {
+            "start": 16.039,
+            "end": 17.84,
+            "text": "her finger and her thumb in the",
+            "words": [
+              {
+                "text": "her",
+                "start": 16.039,
+                "end": 16.159
+              },
+              {
+                "text": "finger",
+                "start": 16.26,
+                "end": 16.879
+              },
+              {
+                "text": "and",
+                "start": 16.94,
+                "end": 17.059
+              },
+              {
+                "text": "her",
+                "start": 17.1,
+                "end": 17.199
+              },
+              {
+                "text": "thumb",
+                "start": 17.26,
+                "end": 17.539
+              },
+              {
+                "text": "in",
+                "start": 17.579,
+                "end": 17.699
+              },
+              {
+                "text": "the",
+                "start": 17.76,
+                "end": 17.84
+              }
+            ]
+          },
+          {
+            "start": 17.879,
+            "end": 21.039,
+            "text": "shape of an L on her forehead.",
+            "words": [
+              {
+                "text": "shape",
+                "start": 17.879,
+                "end": 18.239
+              },
+              {
+                "text": "of",
+                "start": 18.42,
+                "end": 18.6
+              },
+              {
+                "text": "an",
+                "start": 18.68,
+                "end": 18.799
+              },
+              {
+                "text": "L",
+                "start": 19,
+                "end": 19.199
+              },
+              {
+                "text": "on",
+                "start": 19.319,
+                "end": 19.42
+              },
+              {
+                "text": "her",
+                "start": 19.479,
+                "end": 19.619
+              },
+              {
+                "text": "forehead.",
+                "start": 19.699,
+                "end": 21.039
+              }
+            ]
+          },
+          {
+            "start": 21.279,
+            "end": 23.879,
+            "text": "I ain't the sharpest tool in the",
             "words": [
               {
                 "text": "I",
-                "start": 30.219,
-                "end": 32.2
+                "start": 21.279,
+                "end": 21.6
               },
               {
-                "text": "had",
-                "start": 33.239,
+                "text": "ain't",
+                "start": 21.979,
+                "end": 22.119
+              },
+              {
+                "text": "the",
+                "start": 22.18,
+                "end": 22.26
+              },
+              {
+                "text": "sharpest",
+                "start": 22.359,
+                "end": 22.76
+              },
+              {
+                "text": "tool",
+                "start": 22.819,
+                "end": 23.059
+              },
+              {
+                "text": "in",
+                "start": 23.159,
+                "end": 23.619
+              },
+              {
+                "text": "the",
+                "start": 23.699,
+                "end": 23.879
+              }
+            ]
+          },
+          {
+            "start": 24.1,
+            "end": 25.579,
+            "text": "shed.",
+            "words": [
+              {
+                "text": "shed.",
+                "start": 24.1,
+                "end": 25.579
+              }
+            ]
+          },
+          {
+            "start": 27.579,
+            "end": 31.139,
+            "text": "And I say, \"Hey, hey, hey now,",
+            "words": [
+              {
+                "text": "And",
+                "start": 27.579,
+                "end": 27.639
+              },
+              {
+                "text": "I",
+                "start": 27.659,
+                "end": 27.68
+              },
+              {
+                "text": "say,",
+                "start": 27.84,
+                "end": 28.299
+              },
+              {
+                "text": "\"Hey,",
+                "start": 28.34,
+                "end": 29.199
+              },
+              {
+                "text": "hey,",
+                "start": 29.34,
+                "end": 29.779
+              },
+              {
+                "text": "hey",
+                "start": 30.199,
+                "end": 30.559
+              },
+              {
+                "text": "now,",
+                "start": 30.799,
+                "end": 31.139
+              }
+            ]
+          },
+          {
+            "start": 31.219,
+            "end": 37.439,
+            "text": "now. Hey now, now.\" I said, \"Hey,",
+            "words": [
+              {
+                "text": "now.",
+                "start": 31.219,
+                "end": 31.559
+              },
+              {
+                "text": "Hey",
+                "start": 31.879,
+                "end": 32.579
+              },
+              {
+                "text": "now,",
+                "start": 32.719,
                 "end": 33.459
               },
               {
-                "text": "love",
-                "start": 33.659,
-                "end": 33.84
+                "text": "now.\"",
+                "start": 33.579,
+                "end": 34.219
               },
               {
-                "text": "to",
-                "start": 33.979,
-                "end": 34.18
+                "text": "I",
+                "start": 34.599,
+                "end": 34.68
               },
               {
-                "text": "burn",
-                "start": 34.38,
-                "end": 35.819
+                "text": "said,",
+                "start": 34.759,
+                "end": 34.979
+              },
+              {
+                "text": "\"Hey,",
+                "start": 34.979,
+                "end": 37.439
               }
             ]
           },
           {
-            "start": 37.38,
-            "end": 42.039,
-            "text": "You had a wounded heart",
+            "start": 37.479,
+            "end": 39.459,
+            "text": "you're an all star.\"",
             "words": [
               {
-                "text": "You",
-                "start": 37.38,
-                "end": 38.619
+                "text": "you're",
+                "start": 37.479,
+                "end": 37.639
               },
               {
-                "text": "had",
-                "start": 39.639,
-                "end": 39.819
+                "text": "an",
+                "start": 38.059,
+                "end": 38.099
               },
               {
-                "text": "a",
-                "start": 39.879,
-                "end": 39.939
+                "text": "all",
+                "start": 38.159,
+                "end": 38.399
               },
               {
-                "text": "wounded",
-                "start": 40.04,
-                "end": 40.639
-              },
-              {
-                "text": "heart",
-                "start": 40.739,
-                "end": 42.039
+                "text": "star.\"",
+                "start": 38.459,
+                "end": 39.459
               }
             ]
           },
           {
-            "start": 44.36,
-            "end": 49.84,
-            "text": "Eyes across a crowded room",
+            "start": 40.819,
+            "end": 44.819,
+            "text": "And I say, \"Hey, hey, hey now,",
             "words": [
               {
-                "text": "Eyes",
-                "start": 44.36,
-                "end": 47.219
+                "text": "And",
+                "start": 40.819,
+                "end": 41.079
               },
               {
-                "text": "across",
-                "start": 47.599,
-                "end": 47.979
+                "text": "I",
+                "start": 41.239,
+                "end": 41.379
               },
               {
-                "text": "a",
-                "start": 48.039,
-                "end": 48.079
+                "text": "say,",
+                "start": 41.54,
+                "end": 41.919
               },
               {
-                "text": "crowded",
-                "start": 48.18,
-                "end": 48.779
+                "text": "\"Hey,",
+                "start": 42.079,
+                "end": 42.879
               },
               {
-                "text": "room",
-                "start": 48.939,
-                "end": 49.84
+                "text": "hey,",
+                "start": 43.059,
+                "end": 43.739
+              },
+              {
+                "text": "hey",
+                "start": 43.899,
+                "end": 44.359
+              },
+              {
+                "text": "now,",
+                "start": 44.479,
+                "end": 44.819
               }
             ]
           },
           {
-            "start": 51.799,
-            "end": 56.18,
-            "text": "Should we let this start?",
+            "start": 44.959,
+            "end": 50.119,
+            "text": "now. Hey now, now.\" I said, \"Hey,",
             "words": [
               {
-                "text": "Should",
-                "start": 51.799,
-                "end": 54.039
+                "text": "now.",
+                "start": 44.959,
+                "end": 45.34
               },
               {
-                "text": "we",
-                "start": 54.36,
-                "end": 54.5
+                "text": "Hey",
+                "start": 45.599,
+                "end": 46.299
               },
               {
-                "text": "let",
-                "start": 54.539,
-                "end": 54.779
+                "text": "now,",
+                "start": 46.439,
+                "end": 47.18
               },
               {
-                "text": "this",
-                "start": 54.84,
-                "end": 55.099
+                "text": "now.\"",
+                "start": 47.279,
+                "end": 48.239
               },
               {
-                "text": "start?",
-                "start": 55.219,
-                "end": 56.18
+                "text": "I",
+                "start": 48.319,
+                "end": 48.399
+              },
+              {
+                "text": "said,",
+                "start": 48.5,
+                "end": 48.68
+              },
+              {
+                "text": "\"Hey,",
+                "start": 48.779,
+                "end": 50.119
+              }
+            ]
+          },
+          {
+            "start": 51.099,
+            "end": 52.68,
+            "text": "you're an all star.\"",
+            "words": [
+              {
+                "text": "you're",
+                "start": 51.099,
+                "end": 51.86
+              },
+              {
+                "text": "an",
+                "start": 51.879,
+                "end": 52.079
+              },
+              {
+                "text": "all",
+                "start": 52.099,
+                "end": 52.159
+              },
+              {
+                "text": "star.\"",
+                "start": 52.18,
+                "end": 52.68
               }
             ]
           }
         ]
+      },
+      "transcript": {
+        "languageCode": "eng",
+        "text": "Somebody once told me the world is gonna roll me. I ain't the sharpest tool in the shed. She was, she was, she was looking, looking, looking a little confused. She was looking kind of dumb with her finger and her thumb in the shape of an L on her forehead. I ain't the sharpest tool in the shed. And I say, \"Hey, hey, hey now, now. Hey now, now.\" I said, \"Hey, you're an all star.\" And I say, \"Hey, hey, hey now, now. Hey now, now.\" I said, \"Hey, you're an all star.\""
       }
     }
   ]

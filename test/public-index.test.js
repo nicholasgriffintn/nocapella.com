@@ -12,6 +12,8 @@ const videos = JSON.parse(readFileSync("public/videos.json", "utf8"));
 const addVideo = readFileSync("scripts/add-video.js", "utf8");
 const elevenlabs = readFileSync("scripts/lib/elevenlabs.js", "utf8");
 const scriptVideos = readFileSync("scripts/lib/videos.js", "utf8");
+const youtubeScript = readFileSync("scripts/lib/youtube.js", "utf8");
+const { getYouTubeVideoId, isYouTubeUrl } = require("../scripts/lib/youtube");
 const worker = readFileSync("src/worker.js", "utf8");
 
 test("public page is a module-driven karaoke feed shell", () => {
@@ -43,6 +45,9 @@ test("inactive feed videos pause instead of continuing underneath the next card"
 });
 
 test("reloaded feed videos restart karaoke from the beginning", () => {
+  assert.match(feed, /needsRestart: false/);
+  assert.match(feed, /controller\.needsRestart = true/);
+  assert.match(feed, /if \(controller\.needsRestart\) \{\s*media\.replay\(\);\s*renderer\.restart\(\);/);
   assert.match(feed, /const playback = media\.play\(\)/);
   assert.match(feed, /if \(playback\?\.restarted\) \{\s*renderer\.restart\(\);/);
   assert.match(feed, /if \(!iframe\.hasAttribute\("src"\)\)/);
@@ -95,6 +100,9 @@ test("feed UI preserves vertical short-form framing and motion variants", () => 
 test("add-video script calls ElevenLabs and updates the JSON library", () => {
   assert.match(addVideo, /ELEVENLABS_API_KEY/);
   assert.match(addVideo, /pnpm video:add \.\/clip\.mp4 --title/);
+  assert.match(addVideo, /isYouTubeUrl\(sourceInput\)/);
+  assert.match(addVideo, /type: "youtube"/);
+  assert.match(addVideo, /youtubeId/);
   assert.match(elevenlabs, /https:\/\/api\.elevenlabs\.io\/v1\/speech-to-text/);
   assert.match(elevenlabs, /form\.append\("model_id", modelId\)/);
   assert.match(elevenlabs, /form\.append\("file", blob/);
@@ -102,6 +110,15 @@ test("add-video script calls ElevenLabs and updates the JSON library", () => {
   assert.match(scriptVideos, /copyVideoToPublic/);
   assert.match(scriptVideos, /buildKaraokeCues/);
   assert.match(scriptVideos, /word\.type !== "spacing"/);
+});
+
+test("YouTube ingestion validates Shorts URLs and shells out safely", () => {
+  assert.equal(getYouTubeVideoId("https://www.youtube.com/shorts/gqhO7zL2E78"), "gqhO7zL2E78");
+  assert.equal(getYouTubeVideoId("https://youtu.be/gqhO7zL2E78"), "gqhO7zL2E78");
+  assert.equal(isYouTubeUrl("https://example.com/shorts/gqhO7zL2E78"), false);
+  assert.match(youtubeScript, /execFileAsync\(\s*"yt-dlp"/);
+  assert.match(youtubeScript, /"--no-playlist"/);
+  assert.doesNotMatch(youtubeScript, /exec\(/);
 });
 
 test("worker still serves API requests before static assets", () => {
