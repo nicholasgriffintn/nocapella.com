@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://www.youtube.com" />
   <link rel="preconnect" href="https://i.ytimg.com" />
   <link rel="preconnect" href="https://s.ytimg.com" />
-  <link rel="preload" as="fetch" href="/videos.json" crossorigin="anonymous" />
+  <link rel="preload" as="fetch" href="/api/videos" crossorigin="anonymous" />
   <link
     href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@500;700&display=swap"
     rel="stylesheet"
@@ -28,7 +28,10 @@
       <span class="brand-mark">NC</span>
       <span>NoCapella</span>
     </a>
-    <p class="feed-status" id="feed-status">Loading set...</p>
+    <div class="topbar-actions">
+      <p class="feed-status" id="feed-status">Loading set...</p>
+      <button class="request-open" id="request-open" type="button">Request song</button>
+    </div>
   </header>
 
   <main class="feed" id="feed" aria-label="Karaoke video feed"></main>
@@ -79,5 +82,36 @@
     </div>
   </article>
 </template>
+
+<dialog class="request-dialog" id="request-dialog" aria-labelledby="request-title">
+  <form class="request-form" id="request-form" method="dialog">
+    <div class="request-heading">
+      <h2 id="request-title">Request song</h2>
+      <button class="icon-button request-close" id="request-close" type="button" aria-label="Close request form">
+        &times;
+      </button>
+    </div>
+    <label>
+      <span>Title</span>
+      <input name="title" type="text" maxlength="160" required autocomplete="off" />
+    </label>
+    <label>
+      <span>Artist</span>
+      <input name="artist" type="text" maxlength="160" autocomplete="off" />
+    </label>
+    <label>
+      <span>Source URL</span>
+      <input name="sourceUrl" type="url" maxlength="500" autocomplete="off" />
+    </label>
+    <label>
+      <span>Notes</span>
+      <textarea name="notes" maxlength="1000" rows="4"></textarea>
+    </label>
+    <div class="request-actions">
+      <p class="request-status" id="request-status" aria-live="polite"></p>
+      <button class="request-submit" type="submit">Send request</button>
+    </div>
+  </form>
+</dialog>
 </body>
 </html>

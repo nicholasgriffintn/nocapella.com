@@ -1,5 +1,6 @@
-const { copyFile, mkdir, readFile, writeFile } = require("node:fs/promises");
+const { copyFile, mkdir, readdir, writeFile } = require("node:fs/promises");
 const { extname, join } = require("node:path");
+const { sqlNumber, sqlString } = require("./sql");
 
 const DEFAULT_THEME = {
   primary: "#ff2f7d",
@@ -21,15 +22,14 @@ const MIME_TYPES = {
   ".wmv": "video/x-ms-wmv",
 };
 
-async function addVideoToLibrary({ libraryPath, video }) {
-  const existing = JSON.parse(await readFile(libraryPath, "utf8"));
-  const videos = Array.isArray(existing.videos) ? existing.videos : [];
-  const nextVideos = [...videos.filter((item) => item.id !== video.id), video];
+async function createVideoMigration({ migrationsDirectory, video }) {
+  await mkdir(migrationsDirectory, { recursive: true });
 
-  await writeFile(
-    libraryPath,
-    `${JSON.stringify({ version: existing.version || 1, videos: nextVideos }, null, 2)}\n`
-  );
+  const fileName = `${await nextMigrationNumber(migrationsDirectory)}_add_video_${slugifyTitle(video.id)}.sql`;
+  const migrationPath = join(migrationsDirectory, fileName);
+
+  await writeFile(migrationPath, `${buildVideoUpsertSql(video)}\n`);
+  return migrationPath;
 }
 
 async function copyVideoToPublic({ sourcePath, publicDirectory, id }) {
@@ -93,7 +93,13 @@ function buildVideoEntry({
 }
 
 function normaliseOrigin(origin) {
-  if (!origin || typeof origin !== "object") return null;
+  if (!origin || typeof origin !== "object") {
+    return {
+      platform: "local",
+      sourceId: "",
+      url: "",
+    };
+  }
 
   return {
     platform: textOr(origin.platform, "local").slice(0, 32),
@@ -167,14 +173,99 @@ function slugifyTitle(value) {
     .slice(0, 72);
 }
 
+async function nextMigrationNumber(migrationsDirectory) {
+  const entries = await readdir(migrationsDirectory, { withFileTypes: true });
+  const numbers = entries
+    .filter((entry) => entry.isFile())
+    .map((entry) => /^(\d+)_/.exec(entry.name)?.[1])
+    .filter(Boolean)
+    .map(Number);
+
+  return String(Math.max(0, ...numbers) + 1).padStart(4, "0");
+}
+
+function buildVideoUpsertSql(video) {
+  const source = video.source || {};
+  const origin = normaliseOrigin(video.origin);
+  const values = [
+    video.id,
+    video.title,
+    video.artist,
+    source.type,
+    source.src || null,
+    source.mimeType || null,
+    source.youtubeId || null,
+    origin.platform,
+    origin.sourceId,
+    origin.url,
+    video.poster || "",
+    sqlNumber(video.loopDuration),
+    JSON.stringify(video.tags || []),
+    JSON.stringify(video.theme || DEFAULT_THEME),
+    JSON.stringify(video.karaoke || { cues: [] }),
+    video.transcript?.languageCode || null,
+    video.transcript?.text || "",
+  ];
+
+  return `INSERT INTO videos (
+  id,
+  title,
+  artist,
+  source_type,
+  source_src,
+  source_mime_type,
+  source_youtube_id,
+  origin_platform,
+  origin_source_id,
+  origin_url,
+  poster,
+  loop_duration,
+  tags_json,
+  theme_json,
+  karaoke_json,
+  transcript_language_code,
+  transcript_text,
+  created_at,
+  updated_at,
+  published_at
+) VALUES (
+  ${values
+    .map((value, index) => (index === 11 ? value : sqlString(value)))
+    .join(",\n  ")},
+  CURRENT_TIMESTAMP,
+  CURRENT_TIMESTAMP,
+  CURRENT_TIMESTAMP
+)
+ON CONFLICT(id) DO UPDATE SET
+  title = excluded.title,
+  artist = excluded.artist,
+  source_type = excluded.source_type,
+  source_src = excluded.source_src,
+  source_mime_type = excluded.source_mime_type,
+  source_youtube_id = excluded.source_youtube_id,
+  origin_platform = excluded.origin_platform,
+  origin_source_id = excluded.origin_source_id,
+  origin_url = excluded.origin_url,
+  poster = excluded.poster,
+  loop_duration = excluded.loop_duration,
+  tags_json = excluded.tags_json,
+  theme_json = excluded.theme_json,
+  karaoke_json = excluded.karaoke_json,
+  transcript_language_code = excluded.transcript_language_code,
+  transcript_text = excluded.transcript_text,
+  updated_at = excluded.updated_at,
+  published_at = excluded.published_at;`;
+}
+
 function textOr(value, fallback) {
   return typeof value === "string" && value.trim() ? value.trim() : fallback;
 }
 
 module.exports = {
-  addVideoToLibrary,
+  buildVideoUpsertSql,
   buildVideoEntry,
   copyVideoToPublic,
+  createVideoMigration,
   getMimeTypeForPath,
   slugifyTitle,
 };

@@ -7,8 +7,8 @@ const { transcribeVideo } = require("./lib/elevenlabs");
 const { downloadTikTokMedia, getTikTokVideoId, isTikTokUrl } = require("./lib/tiktok");
 const { downloadYouTubeMedia, getYouTubeVideoId, isYouTubeUrl } = require("./lib/youtube");
 const {
-  addVideoToLibrary,
   buildVideoEntry,
+  createVideoMigration,
   copyVideoToPublic,
   getMimeTypeForPath,
   slugifyTitle,
@@ -22,7 +22,7 @@ async function main() {
   const artist = optionString(options, "artist", "NoCapella");
   const modelId = optionString(options, "model", "scribe_v2");
   const languageCode = optionString(options, "language-code");
-  const libraryPath = resolve(optionString(options, "library", "public/videos.json"));
+  const migrationsDirectory = resolve(optionString(options, "migrations-dir", "migrations"));
   const publicDirectory = resolve(optionString(options, "copy-to", "public/videos"));
   const tags = optionString(options, "tags", "karaoke")
     .split(",")
@@ -69,8 +69,8 @@ async function main() {
       },
     });
 
-    await addVideoToLibrary({ libraryPath, video });
-    console.log(`Added ${title} to ${libraryPath} as ${describeSource(video.source)}`);
+    const migrationPath = await createVideoMigration({ migrationsDirectory, video });
+    console.log(`Created ${migrationPath} for ${title} as ${describeSource(video.source)}`);
   } finally {
     if (source.tempDirectory) {
       await rm(source.tempDirectory, { force: true, recursive: true });

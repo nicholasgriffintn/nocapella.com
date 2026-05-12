@@ -1,6 +1,6 @@
 # nocapella.com
 
-NoCapella is a vertical karaoke feed for short videos. The frontend loads `public/videos.json`, renders one full-screen video per snap point, and paints timed karaoke lyrics from word-level transcript data.
+NoCapella is a vertical karaoke feed for short videos. The frontend loads published songs from D1 through `/api/videos`, renders one full-screen video per snap point, and paints timed karaoke lyrics from word-level transcript data.
 
 ## Local development
 
@@ -49,24 +49,25 @@ The script:
 
 - downloads YouTube and TikTok URLs to a temp file with `yt-dlp` for transcription
 - uploads the video file to ElevenLabs Speech to Text using `scribe_v2` by default
-- stores YouTube URLs as YouTube embed sources in `public/videos.json`
+- stores YouTube URLs as YouTube embed sources in a generated D1 migration
 - stores TikTok URLs as copied local video files so lyric sync, autoplay, and replay remain reliable
 - copies local files into `public/videos/`
 - records the original platform in `origin`
 - converts word timestamps into karaoke cue lines
-- appends or replaces the matching `id` in `public/videos.json`
+- creates a numbered migration that upserts the matching `id` into `videos`
 
 Useful options:
 
 - `--id kitchen-mic-drop`
 - `--model scribe_v1`
 - `--language-code en`
+- `--migrations-dir migrations`
 - `--primary "#ff2f7d" --secondary "#ffe600" --accent "#34f5c5"`
 - `--animation bounce|pulse|strobe|slide`
 
-## Video JSON contract
+## Video storage contract
 
-Each entry in `public/videos.json` has a source, theme, tags, and timed karaoke cues:
+Each row in `videos` stores source fields, origin metadata, and JSON text for tags, theme, and timed karaoke cues. The `/api/videos` response exposes the same video shape used by the feed:
 
 ```json
 {
@@ -98,7 +99,14 @@ Each entry in `public/videos.json` has a source, theme, tags, and timed karaoke 
 }
 ```
 
-The demo entry uses a YouTube source so the feed works before local video files are added.
+Apply D1 migrations locally or remotely before running the feed against a new database:
+
+```bash
+pnpm db:migrate:local
+pnpm db:migrate:remote
+```
+
+Visitors can submit song suggestions through the request form. Requests are stored in `video_requests` with a `pending` status through `/api/video-requests`.
 
 ## Social features
 

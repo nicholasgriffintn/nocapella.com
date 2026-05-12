@@ -8,33 +8,39 @@ const app = readFileSync("public/app.js", "utf8");
 const arrays = readFileSync("public/arrays.js", "utf8");
 const feed = readFileSync("public/feed.js", "utf8");
 const feedReactions = readFileSync("public/feed-reactions.js", "utf8");
+const songRequests = readFileSync("public/song-requests.js", "utf8");
 const social = readFileSync("public/social.js", "utf8");
 const profanity = readFileSync("public/profanity.js", "utf8");
 const videoData = readFileSync("public/video-data.js", "utf8");
 const karaoke = readFileSync("public/karaoke.js", "utf8");
-const videos = JSON.parse(readFileSync("public/videos.json", "utf8"));
 const addVideo = readFileSync("scripts/add-video.js", "utf8");
 const elevenlabs = readFileSync("scripts/lib/elevenlabs.js", "utf8");
 const scriptVideos = readFileSync("scripts/lib/videos.js", "utf8");
+const scriptSql = readFileSync("scripts/lib/sql.js", "utf8");
 const tiktokScript = readFileSync("scripts/lib/tiktok.js", "utf8");
 const youtubeScript = readFileSync("scripts/lib/youtube.js", "utf8");
+const migration = readFileSync("migrations/0002_create_videos_and_requests.sql", "utf8");
 const { getTikTokVideoId, isTikTokUrl } = require("../scripts/lib/tiktok");
 const { getYouTubeVideoId, isYouTubeUrl } = require("../scripts/lib/youtube");
 const reactions = readFileSync("src/reactions.js", "utf8");
+const validation = readFileSync("src/lib/validation.js", "utf8");
+const videoRequests = readFileSync("src/video-requests.js", "utf8");
+const videosApi = readFileSync("src/videos.js", "utf8");
 const worker = readFileSync("src/worker.js", "utf8");
 
 test("public page is a module-driven karaoke feed shell", () => {
   assert.match(html, /<main class="feed" id="feed"/);
   assert.match(html, /id="video-card-template"/);
   assert.match(html, /<script type="module" src="\/app\.js"><\/script>/);
-  assert.match(html, /<link rel="preload" as="fetch" href="\/videos\.json"/);
+  assert.match(html, /<link rel="preload" as="fetch" href="\/api\/videos"/);
+  assert.match(html, /id="request-dialog"/);
   assert.doesNotMatch(html, /puzzle-grid/);
   assert.doesNotMatch(html, /leaderboard-list/);
   assert.doesNotMatch(html, /player-identity\.js/);
 });
 
-test("feed code loads only configured videos from JSON", () => {
-  assert.match(app, /loadVideoLibrary\("\/videos\.json"\)/);
+test("feed code loads only configured videos from the API", () => {
+  assert.match(app, /loadVideoLibrary\("\/api\/videos"\)/);
   assert.match(app, /import \{ shuffled \} from "\.\/arrays\.js"/);
   assert.match(app, /const videos = shuffled\(library\.videos\)/);
   assert.match(arrays, /export function shuffled\(items\)/);
@@ -80,18 +86,14 @@ test("YouTube pause events keep karaoke lyrics ready for resume", () => {
 });
 
 test("demo video entry keeps synced karaoke cues and theme configuration", () => {
-  assert.equal(videos.version, 1);
-  assert.ok(videos.videos.length >= 1);
-
-  const video = videos.videos.find((entry) => entry.id === "i-said-ooh");
-
-  assert.ok(video);
-  assert.equal(video.source.type, "youtube");
-  assert.equal(video.source.youtubeId, "Eune-z_Zjww");
-  assert.equal(video.theme.animation, "bounce");
-  assert.ok(video.karaoke.cues.length > 5);
-  assert.equal(video.karaoke.cues[0].words[0].text, "I");
-  assert.equal(video.karaoke.cues.at(-1).words.at(-1).text, "start?");
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS videos/);
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS video_requests/);
+  assert.match(migration, /'i-said-ooh'/);
+  assert.match(migration, /'youtube'/);
+  assert.match(migration, /'Eune-z_Zjww'/);
+  assert.match(migration, /"animation":"bounce"/);
+  assert.match(migration, /"text":"I"/);
+  assert.match(migration, /"text":"start\?"/);
 });
 
 test("karaoke renderer accepts per-video media, cues, and colours", () => {
@@ -140,7 +142,7 @@ test("long video titles are constrained in the mobile feed", () => {
   assert.match(css, /@media \(max-width: 480px\) \{[\s\S]*\.video-title \{[\s\S]*-webkit-line-clamp: 2/);
 });
 
-test("add-video script calls ElevenLabs and updates the JSON library", () => {
+test("add-video script calls ElevenLabs and creates video migrations", () => {
   assert.match(addVideo, /ELEVENLABS_API_KEY/);
   assert.match(addVideo, /pnpm video:add \.\/clip\.mp4 --title/);
   assert.match(addVideo, /isYouTubeUrl\(sourceInput\)/);
@@ -153,9 +155,13 @@ test("add-video script calls ElevenLabs and updates the JSON library", () => {
   assert.match(elevenlabs, /form\.append\("file", blob/);
   assert.match(elevenlabs, /"xi-api-key": apiKey/);
   assert.match(scriptVideos, /copyVideoToPublic/);
+  assert.match(scriptVideos, /createVideoMigration/);
+  assert.match(scriptVideos, /buildVideoUpsertSql/);
+  assert.match(scriptSql, /replaceAll\("'", "''"\)/);
   assert.match(scriptVideos, /buildKaraokeCues/);
   assert.match(scriptVideos, /word\.type !== "spacing"/);
   assert.match(scriptVideos, /origin: normaliseOrigin\(origin\)/);
+  assert.doesNotMatch(scriptVideos, /public\/videos\.json/);
 });
 
 test("YouTube ingestion validates Shorts URLs and shells out safely", () => {
@@ -192,9 +198,21 @@ test("feed exposes persisted social reactions without blocking playback", () => 
   assert.match(social, /navigator\.clipboard\.writeText/);
 });
 
-test("worker still serves reaction API requests before static assets", () => {
+test("song request UI posts suggestions without blocking the feed", () => {
+  assert.match(app, /mountSongRequestForm/);
+  assert.match(songRequests, /const REQUEST_ENDPOINT = "\/api\/video-requests"/);
+  assert.match(songRequests, /method: "POST"/);
+  assert.match(songRequests, /sourceUrl: form\.elements\.sourceUrl\.value/);
+  assert.match(songRequests, /status\.textContent = "Request sent\."/);
+});
+
+test("worker serves database-backed video APIs before static assets", () => {
   assert.match(worker, /url\.pathname === "\/api\/reactions"/);
   assert.match(worker, /handleReactionsRequest\(request, env\)/);
+  assert.match(worker, /url\.pathname === "\/api\/videos"/);
+  assert.match(worker, /handleVideosRequest\(request, env\)/);
+  assert.match(worker, /url\.pathname === "\/api\/video-requests"/);
+  assert.match(worker, /handleVideoRequestsRequest\(request, env\)/);
   assert.match(worker, /env\.ASSETS\.fetch\(request\)/);
   assert.doesNotMatch(worker, /leaderboard/i);
 });
@@ -205,4 +223,18 @@ test("reaction API validates aggregate social writes", () => {
   assert.match(reactions, /ON CONFLICT\(video_id, reaction\)/);
   assert.match(reactions, /normalizeWhitespace\(value\)/);
   assert.match(reactions, /\/\^\[a-z0-9_-\]\+\$\/i/);
+});
+
+test("video APIs validate and format database rows", () => {
+  assert.match(videosApi, /SELECT[\s\S]*FROM videos/);
+  assert.match(videosApi, /ORDER BY published_at DESC, title ASC/);
+  assert.match(videosApi, /parseJson\(row\.karaokeJson, null\)/);
+  assert.match(videosApi, /type: "youtube"/);
+  assert.match(videoRequests, /INSERT INTO video_requests/);
+  assert.match(videoRequests, /status: "pending"/);
+  assert.match(videoRequests, /Song title is required/);
+  assert.match(videoRequests, /Source URL must be a valid HTTP URL/);
+  assert.match(videoRequests, /boundedText\(payload\.title, MAX_TITLE_LENGTH\)/);
+  assert.match(validation, /normalizeWhitespace\(value\)/);
+  assert.match(validation, /url\.protocol === "http:" \|\| url\.protocol === "https:"/);
 });
