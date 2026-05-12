@@ -3,97 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nocapella.com - Brain Teaser Challenge</title>
+  <meta
+    name="description"
+    content="NoCapella is a vertical karaoke feed with synced lyrics and short-form video energy."
+  />
+  <title>NoCapella - TikTok Karaoke</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://www.youtube.com" />
   <link rel="preconnect" href="https://i.ytimg.com" />
   <link rel="preconnect" href="https://s.ytimg.com" />
-  <link rel="preload" as="image" href="https://i.ytimg.com/vi/Eune-z_Zjww/hqdefault.jpg" />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="fetch" href="/videos.json" crossorigin="anonymous" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="/styles.css" />
-  <script src="/player-identity.js" defer></script>
-  <script src="/karaoke.js" defer></script>
-  <script src="/app.js" defer></script>
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
-<div id="app">
-  <div class="logo">nocapella.com</div>
-  <div class="tagline">The internet's most challenging puzzle</div>
+<div class="app-shell">
+  <header class="topbar" aria-label="NoCapella feed status">
+    <a class="brand" href="/" aria-label="NoCapella home">
+      <span class="brand-mark">NC</span>
+      <span>NoCapella</span>
+    </a>
+    <p class="feed-status" id="feed-status">Loading set...</p>
+  </header>
 
-  <div class="intro-card" id="intro-card">
-    <h2>🧩 Sliding Puzzle Challenge</h2>
-    <p>Think you're smart enough to solve this? Thousands of people have tried… and failed. Pick your difficulty and prove yourself.</p>
-    <div class="difficulty">
-      <button class="diff-btn active" data-size="3">Easy (3×3)</button>
-      <button class="diff-btn" data-size="4">Hard (4×4)</button>
-    </div>
-    <button class="start-btn" id="start-btn">Accept the Challenge 🔥</button>
-    <section class="leaderboard" aria-labelledby="leaderboard-title">
-      <div class="leaderboard-header">
-        <h3 id="leaderboard-title">Leaderboard</h3>
-        <button class="leaderboard-refresh" id="leaderboard-refresh" type="button">Refresh</button>
-      </div>
-      <ol class="leaderboard-list" id="leaderboard-list">
-        <li class="leaderboard-empty">Loading scores…</li>
-      </ol>
-    </section>
-  </div>
-
-  <div id="game-area">
-    <div class="game-header">
-      <h3>🧩 Solve it!</h3>
-      <div class="stats">
-        <span>Moves: <span class="val" id="move-count">0</span></span>
-        <span>⏱ <span class="val" id="timer">0s</span></span>
-      </div>
-    </div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar" id="progress-bar"></div>
-    </div>
-    <div id="puzzle-grid"></div>
-    <div class="game-actions">
-      <button class="action-btn" id="shuffle-btn">🔀 Shuffle</button>
-      <button class="action-btn" id="back-btn">← Back</button>
-    </div>
-  </div>
+  <main class="feed" id="feed" aria-label="Karaoke video feed"></main>
 </div>
 
-<div id="rickroll">
-  <div id="rickroll-inner">
-    <iframe
-      id="yt-frame"
-      src=""
-      title="I Said Ooh video"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-    <div class="karaoke-stage" id="karaoke-stage" aria-live="polite">
-      <div class="karaoke-now" id="karaoke-now">
-        <span class="karaoke-base" id="karaoke-base"></span>
-        <span class="karaoke-fill" id="karaoke-fill"></span>
+<template id="video-card-template">
+  <article class="video-card" tabindex="0">
+    <div class="video-frame">
+      <div class="video-backdrop"></div>
+      <div class="media-slot"></div>
+      <div class="media-fallback" hidden>
+        <strong>Video unavailable</strong>
+        <span></span>
       </div>
-      <div class="karaoke-next" id="karaoke-next"></div>
-    </div>
-    <div class="rickroll-panel">
-      <div class="rickroll-sub">you absolute legend, you actually fell for it</div>
-      <form class="player-form player-form-end" id="player-form">
-        <label for="player-name">Leaderboard name</label>
-        <div class="player-name-row">
-          <input
-            id="player-name"
-            name="player-name"
-            type="text"
-            maxlength="32"
-            autocomplete="nickname"
-            spellcheck="false"
-          />
-          <button class="player-save" id="player-submit" type="submit">Submit score</button>
+
+      <div class="karaoke-stage" aria-live="polite">
+        <div class="karaoke-now">
+          <span class="karaoke-base"></span>
+          <span class="karaoke-fill"></span>
         </div>
-      </form>
-      <div class="score-result" id="score-result">Enter your leaderboard name to submit your score.</div>
+        <div class="karaoke-next"></div>
+      </div>
+
+      <div class="video-scrim"></div>
+      <div class="video-copy">
+        <p class="eyebrow"></p>
+        <h1 class="video-title"></h1>
+        <p class="video-meta"></p>
+        <div class="video-tags" aria-label="Video tags"></div>
+      </div>
+
+      <div class="feed-actions" aria-label="Video actions">
+        <button class="icon-button mute-toggle" type="button" aria-label="Toggle sound">♪</button>
+        <button class="icon-button replay-button" type="button" aria-label="Replay video">↻</button>
+      </div>
     </div>
-  </div>
-</div>
+  </article>
+</template>
 </body>
 </html>

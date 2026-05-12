@@ -1,52 +1,83 @@
-# nocapella.com 🎵
+# nocapella.com
 
-> A completely innocent puzzle website. Nothing suspicious here.
-
-## What is this
-
-A sliding tile puzzle game deployed on Cloudflare Workers. Totally normal. Just a fun brain teaser for smart people who definitely won't get got.
+NoCapella is a vertical karaoke feed for short videos. The frontend loads `public/videos.json`, renders one full-screen video per snap point, and paints timed karaoke lyrics from word-level transcript data.
 
 ## Local development
 
 ```bash
 pnpm install
-pnpm db:migrate:local
 pnpm dev
 ```
 
-## Leaderboard database
+## Add a video
 
-Scores are stored in Cloudflare D1. Create the database once, then add the returned `database_id` to `wrangler.json` if Wrangler requires it for your account:
+Set your ElevenLabs key, then run the ingestion script with a local video file:
 
 ```bash
-pnpm wrangler d1 create nocapella-leaderboard
-pnpm db:migrate:remote
+ELEVENLABS_API_KEY=... pnpm video:add ./clip.mp4 \
+  --title "Kitchen Mic Drop" \
+  --artist "Nick" \
+  --tags "karaoke,duet,chaos" \
+  --animation bounce
 ```
+
+The script:
+
+- uploads the video to ElevenLabs Speech to Text using `scribe_v2` by default
+- copies the file into `public/videos/`
+- converts word timestamps into karaoke cue lines
+- appends or replaces the matching `id` in `public/videos.json`
+
+Useful options:
+
+- `--id kitchen-mic-drop`
+- `--model scribe_v1`
+- `--language-code en`
+- `--primary "#ff2f7d" --secondary "#ffe600" --accent "#34f5c5"`
+- `--animation bounce|pulse|strobe|slide`
+
+## Video JSON contract
+
+Each entry in `public/videos.json` has a source, theme, tags, and timed karaoke cues:
+
+```json
+{
+  "id": "clip-id",
+  "title": "Clip title",
+  "artist": "Creator",
+  "source": {
+    "type": "file",
+    "src": "/videos/clip-id.mp4",
+    "mimeType": "video/mp4"
+  },
+  "loopDuration": 24.2,
+  "tags": ["karaoke"],
+  "theme": {
+    "primary": "#ff2f7d",
+    "secondary": "#ffe600",
+    "accent": "#34f5c5",
+    "backdrop": "#07070a",
+    "animation": "bounce"
+  },
+  "karaoke": {
+    "cues": []
+  }
+}
+```
+
+The demo entry uses a YouTube source so the feed works before local video files are added.
 
 ## Deploy
 
-Deploys automatically via GitHub Actions on push to `main`. The workflow applies D1 migrations before deploying the Worker.
-
-You'll need these secrets in your GitHub repo:
-
-| Secret | Where to find it |
-|--------|-----------------|
-| `CLOUDFLARE_API_TOKEN` | Cloudflare dashboard → My Profile → API Tokens |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → right sidebar |
-
-Or deploy manually:
+Deploys automatically via GitHub Actions on push to `main`. Or deploy manually:
 
 ```bash
 pnpm deploy
 ```
 
-## Custom domain
-
-Point `nocapella.com` to your Worker in the Cloudflare dashboard under **Workers & Pages → Custom Domains**.
-
 ## Tech stack
 
-- Cloudflare Workers (static asset serving via KV)
-- Vanilla HTML/CSS/JS — zero dependencies at runtime
+- Cloudflare Workers static asset serving
+- Vanilla HTML/CSS/JS modules
+- ElevenLabs Speech to Text ingestion script
 - Wrangler v4
-- GitHub Actions for CI/CD

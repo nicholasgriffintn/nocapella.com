@@ -1,0 +1,727 @@
+{
+  "version": 1,
+  "videos": [
+    {
+      "id": "i-said-ooh",
+      "title": "I Said Ooh",
+      "artist": "NoCapella test cut",
+      "source": {
+        "type": "youtube",
+        "youtubeId": "Eune-z_Zjww"
+      },
+      "poster": "https://i.ytimg.com/vi/Eune-z_Zjww/hqdefault.jpg",
+      "loopDuration": 56.18,
+      "tags": [
+        "ooh",
+        "karaoke",
+        "shorts"
+      ],
+      "theme": {
+        "primary": "#ff2f7d",
+        "secondary": "#ffe600",
+        "accent": "#34f5c5",
+        "backdrop": "#07070a",
+        "animation": "bounce"
+      },
+      "karaoke": {
+        "cues": [
+          {
+            "start": 0.259,
+            "end": 2,
+            "text": "I said ooh-ooh",
+            "words": [
+              {
+                "text": "I",
+                "start": 0.259,
+                "end": 0.359
+              },
+              {
+                "text": "said",
+                "start": 0.459,
+                "end": 0.68
+              },
+              {
+                "text": "ooh-ooh",
+                "start": 0.959,
+                "end": 2
+              }
+            ]
+          },
+          {
+            "start": 3.22,
+            "end": 5.839,
+            "text": "Come on, baby, turn the lights off",
+            "words": [
+              {
+                "text": "Come",
+                "start": 3.22,
+                "end": 3.46
+              },
+              {
+                "text": "on,",
+                "start": 3.5,
+                "end": 3.619
+              },
+              {
+                "text": "baby,",
+                "start": 3.679,
+                "end": 3.959
+              },
+              {
+                "text": "turn",
+                "start": 4.099,
+                "end": 4.319
+              },
+              {
+                "text": "the",
+                "start": 4.36,
+                "end": 4.46
+              },
+              {
+                "text": "lights",
+                "start": 4.539,
+                "end": 5.019
+              },
+              {
+                "text": "off",
+                "start": 5.119,
+                "end": 5.839
+              }
+            ]
+          },
+          {
+            "start": 8,
+            "end": 9.179,
+            "text": "Ooh-ooh",
+            "words": [
+              {
+                "text": "Ooh-ooh",
+                "start": 8,
+                "end": 9.179
+              }
+            ]
+          },
+          {
+            "start": 10.459,
+            "end": 12.479,
+            "text": "'Cause it's getting late",
+            "words": [
+              {
+                "text": "'Cause",
+                "start": 10.459,
+                "end": 10.719
+              },
+              {
+                "text": "it's",
+                "start": 10.76,
+                "end": 10.9
+              },
+              {
+                "text": "getting",
+                "start": 10.939,
+                "end": 11.519
+              },
+              {
+                "text": "late",
+                "start": 11.579,
+                "end": 12.479
+              }
+            ]
+          },
+          {
+            "start": 14.839,
+            "end": 16.359,
+            "text": "I said ooh-ooh",
+            "words": [
+              {
+                "text": "I",
+                "start": 14.839,
+                "end": 14.899
+              },
+              {
+                "text": "said",
+                "start": 15.039,
+                "end": 15.239
+              },
+              {
+                "text": "ooh-ooh",
+                "start": 15.619,
+                "end": 16.359
+              }
+            ]
+          },
+          {
+            "start": 17.6,
+            "end": 20.519,
+            "text": "I know you're gonna try to hang tough",
+            "words": [
+              {
+                "text": "I",
+                "start": 17.6,
+                "end": 17.639
+              },
+              {
+                "text": "know",
+                "start": 17.76,
+                "end": 17.94
+              },
+              {
+                "text": "you're",
+                "start": 18.02,
+                "end": 18.18
+              },
+              {
+                "text": "gonna",
+                "start": 18.239,
+                "end": 18.539
+              },
+              {
+                "text": "try",
+                "start": 18.639,
+                "end": 18.859
+              },
+              {
+                "text": "to",
+                "start": 18.92,
+                "end": 19.02
+              },
+              {
+                "text": "hang",
+                "start": 19.139,
+                "end": 19.439
+              },
+              {
+                "text": "tough",
+                "start": 19.559,
+                "end": 20.519
+              }
+            ]
+          },
+          {
+            "start": 22.559,
+            "end": 23.619,
+            "text": "Ooh-ooh",
+            "words": [
+              {
+                "text": "Ooh-ooh",
+                "start": 22.559,
+                "end": 23.619
+              }
+            ]
+          },
+          {
+            "start": 24.819,
+            "end": 26.979,
+            "text": "You shouldn't hesitate",
+            "words": [
+              {
+                "text": "You",
+                "start": 24.819,
+                "end": 24.899
+              },
+              {
+                "text": "shouldn't",
+                "start": 25,
+                "end": 25.439
+              },
+              {
+                "text": "hesitate",
+                "start": 25.5,
+                "end": 26.979
+              }
+            ]
+          },
+          {
+            "start": 30.219,
+            "end": 35.819,
+            "text": "I had love to burn",
+            "words": [
+              {
+                "text": "I",
+                "start": 30.219,
+                "end": 32.2
+              },
+              {
+                "text": "had",
+                "start": 33.239,
+                "end": 33.459
+              },
+              {
+                "text": "love",
+                "start": 33.659,
+                "end": 33.84
+              },
+              {
+                "text": "to",
+                "start": 33.979,
+                "end": 34.18
+              },
+              {
+                "text": "burn",
+                "start": 34.38,
+                "end": 35.819
+              }
+            ]
+          },
+          {
+            "start": 37.38,
+            "end": 42.039,
+            "text": "You had a wounded heart",
+            "words": [
+              {
+                "text": "You",
+                "start": 37.38,
+                "end": 38.619
+              },
+              {
+                "text": "had",
+                "start": 39.639,
+                "end": 39.819
+              },
+              {
+                "text": "a",
+                "start": 39.879,
+                "end": 39.939
+              },
+              {
+                "text": "wounded",
+                "start": 40.04,
+                "end": 40.639
+              },
+              {
+                "text": "heart",
+                "start": 40.739,
+                "end": 42.039
+              }
+            ]
+          },
+          {
+            "start": 44.36,
+            "end": 49.84,
+            "text": "Eyes across a crowded room",
+            "words": [
+              {
+                "text": "Eyes",
+                "start": 44.36,
+                "end": 47.219
+              },
+              {
+                "text": "across",
+                "start": 47.599,
+                "end": 47.979
+              },
+              {
+                "text": "a",
+                "start": 48.039,
+                "end": 48.079
+              },
+              {
+                "text": "crowded",
+                "start": 48.18,
+                "end": 48.779
+              },
+              {
+                "text": "room",
+                "start": 48.939,
+                "end": 49.84
+              }
+            ]
+          },
+          {
+            "start": 51.799,
+            "end": 56.18,
+            "text": "Should we let this start?",
+            "words": [
+              {
+                "text": "Should",
+                "start": 51.799,
+                "end": 54.039
+              },
+              {
+                "text": "we",
+                "start": 54.36,
+                "end": 54.5
+              },
+              {
+                "text": "let",
+                "start": 54.539,
+                "end": 54.779
+              },
+              {
+                "text": "this",
+                "start": 54.84,
+                "end": 55.099
+              },
+              {
+                "text": "start?",
+                "start": 55.219,
+                "end": 56.18
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "i-said-ooh-2",
+      "title": "I Said Ooh",
+      "artist": "NoCapella test cut",
+      "source": {
+        "type": "youtube",
+        "youtubeId": "Eune-z_Zjww"
+      },
+      "poster": "https://i.ytimg.com/vi/Eune-z_Zjww/hqdefault.jpg",
+      "loopDuration": 56.18,
+      "tags": [
+        "ooh",
+        "karaoke",
+        "shorts"
+      ],
+      "theme": {
+        "primary": "#ff2f7d",
+        "secondary": "#ffe600",
+        "accent": "#34f5c5",
+        "backdrop": "#07070a",
+        "animation": "strobe"
+      },
+      "karaoke": {
+        "cues": [
+          {
+            "start": 0.259,
+            "end": 2,
+            "text": "I said ooh-ooh",
+            "words": [
+              {
+                "text": "I",
+                "start": 0.259,
+                "end": 0.359
+              },
+              {
+                "text": "said",
+                "start": 0.459,
+                "end": 0.68
+              },
+              {
+                "text": "ooh-ooh",
+                "start": 0.959,
+                "end": 2
+              }
+            ]
+          },
+          {
+            "start": 3.22,
+            "end": 5.839,
+            "text": "Come on, baby, turn the lights off",
+            "words": [
+              {
+                "text": "Come",
+                "start": 3.22,
+                "end": 3.46
+              },
+              {
+                "text": "on,",
+                "start": 3.5,
+                "end": 3.619
+              },
+              {
+                "text": "baby,",
+                "start": 3.679,
+                "end": 3.959
+              },
+              {
+                "text": "turn",
+                "start": 4.099,
+                "end": 4.319
+              },
+              {
+                "text": "the",
+                "start": 4.36,
+                "end": 4.46
+              },
+              {
+                "text": "lights",
+                "start": 4.539,
+                "end": 5.019
+              },
+              {
+                "text": "off",
+                "start": 5.119,
+                "end": 5.839
+              }
+            ]
+          },
+          {
+            "start": 8,
+            "end": 9.179,
+            "text": "Ooh-ooh",
+            "words": [
+              {
+                "text": "Ooh-ooh",
+                "start": 8,
+                "end": 9.179
+              }
+            ]
+          },
+          {
+            "start": 10.459,
+            "end": 12.479,
+            "text": "'Cause it's getting late",
+            "words": [
+              {
+                "text": "'Cause",
+                "start": 10.459,
+                "end": 10.719
+              },
+              {
+                "text": "it's",
+                "start": 10.76,
+                "end": 10.9
+              },
+              {
+                "text": "getting",
+                "start": 10.939,
+                "end": 11.519
+              },
+              {
+                "text": "late",
+                "start": 11.579,
+                "end": 12.479
+              }
+            ]
+          },
+          {
+            "start": 14.839,
+            "end": 16.359,
+            "text": "I said ooh-ooh",
+            "words": [
+              {
+                "text": "I",
+                "start": 14.839,
+                "end": 14.899
+              },
+              {
+                "text": "said",
+                "start": 15.039,
+                "end": 15.239
+              },
+              {
+                "text": "ooh-ooh",
+                "start": 15.619,
+                "end": 16.359
+              }
+            ]
+          },
+          {
+            "start": 17.6,
+            "end": 20.519,
+            "text": "I know you're gonna try to hang tough",
+            "words": [
+              {
+                "text": "I",
+                "start": 17.6,
+                "end": 17.639
+              },
+              {
+                "text": "know",
+                "start": 17.76,
+                "end": 17.94
+              },
+              {
+                "text": "you're",
+                "start": 18.02,
+                "end": 18.18
+              },
+              {
+                "text": "gonna",
+                "start": 18.239,
+                "end": 18.539
+              },
+              {
+                "text": "try",
+                "start": 18.639,
+                "end": 18.859
+              },
+              {
+                "text": "to",
+                "start": 18.92,
+                "end": 19.02
+              },
+              {
+                "text": "hang",
+                "start": 19.139,
+                "end": 19.439
+              },
+              {
+                "text": "tough",
+                "start": 19.559,
+                "end": 20.519
+              }
+            ]
+          },
+          {
+            "start": 22.559,
+            "end": 23.619,
+            "text": "Ooh-ooh",
+            "words": [
+              {
+                "text": "Ooh-ooh",
+                "start": 22.559,
+                "end": 23.619
+              }
+            ]
+          },
+          {
+            "start": 24.819,
+            "end": 26.979,
+            "text": "You shouldn't hesitate",
+            "words": [
+              {
+                "text": "You",
+                "start": 24.819,
+                "end": 24.899
+              },
+              {
+                "text": "shouldn't",
+                "start": 25,
+                "end": 25.439
+              },
+              {
+                "text": "hesitate",
+                "start": 25.5,
+                "end": 26.979
+              }
+            ]
+          },
+          {
+            "start": 30.219,
+            "end": 35.819,
+            "text": "I had love to burn",
+            "words": [
+              {
+                "text": "I",
+                "start": 30.219,
+                "end": 32.2
+              },
+              {
+                "text": "had",
+                "start": 33.239,
+                "end": 33.459
+              },
+              {
+                "text": "love",
+                "start": 33.659,
+                "end": 33.84
+              },
+              {
+                "text": "to",
+                "start": 33.979,
+                "end": 34.18
+              },
+              {
+                "text": "burn",
+                "start": 34.38,
+                "end": 35.819
+              }
+            ]
+          },
+          {
+            "start": 37.38,
+            "end": 42.039,
+            "text": "You had a wounded heart",
+            "words": [
+              {
+                "text": "You",
+                "start": 37.38,
+                "end": 38.619
+              },
+              {
+                "text": "had",
+                "start": 39.639,
+                "end": 39.819
+              },
+              {
+                "text": "a",
+                "start": 39.879,
+                "end": 39.939
+              },
+              {
+                "text": "wounded",
+                "start": 40.04,
+                "end": 40.639
+              },
+              {
+                "text": "heart",
+                "start": 40.739,
+                "end": 42.039
+              }
+            ]
+          },
+          {
+            "start": 44.36,
+            "end": 49.84,
+            "text": "Eyes across a crowded room",
+            "words": [
+              {
+                "text": "Eyes",
+                "start": 44.36,
+                "end": 47.219
+              },
+              {
+                "text": "across",
+                "start": 47.599,
+                "end": 47.979
+              },
+              {
+                "text": "a",
+                "start": 48.039,
+                "end": 48.079
+              },
+              {
+                "text": "crowded",
+                "start": 48.18,
+                "end": 48.779
+              },
+              {
+                "text": "room",
+                "start": 48.939,
+                "end": 49.84
+              }
+            ]
+          },
+          {
+            "start": 51.799,
+            "end": 56.18,
+            "text": "Should we let this start?",
+            "words": [
+              {
+                "text": "Should",
+                "start": 51.799,
+                "end": 54.039
+              },
+              {
+                "text": "we",
+                "start": 54.36,
+                "end": 54.5
+              },
+              {
+                "text": "let",
+                "start": 54.539,
+                "end": 54.779
+              },
+              {
+                "text": "this",
+                "start": 54.84,
+                "end": 55.099
+              },
+              {
+                "text": "start?",
+                "start": 55.219,
+                "end": 56.18
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
