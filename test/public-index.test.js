@@ -132,6 +132,14 @@ test("feed UI preserves vertical short-form framing and motion variants", () => 
   assert.match(css, /prefers-reduced-motion/);
 });
 
+test("long video titles are constrained in the mobile feed", () => {
+  assert.match(feed, /title\.title = video\.title/);
+  assert.match(css, /\.video-title \{[\s\S]*overflow: hidden/);
+  assert.match(css, /\.video-title \{[\s\S]*overflow-wrap: anywhere/);
+  assert.match(css, /\.video-title \{[\s\S]*-webkit-line-clamp: 3/);
+  assert.match(css, /@media \(max-width: 480px\) \{[\s\S]*\.video-title \{[\s\S]*-webkit-line-clamp: 2/);
+});
+
 test("add-video script calls ElevenLabs and updates the JSON library", () => {
   assert.match(addVideo, /ELEVENLABS_API_KEY/);
   assert.match(addVideo, /pnpm video:add \.\/clip\.mp4 --title/);

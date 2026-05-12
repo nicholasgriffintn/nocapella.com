@@ -87,6 +87,7 @@ function createVideoCard(template, video, index) {
   frame.style.setProperty("--video-accent", video.theme.accent);
   frame.style.setProperty("--video-backdrop", video.theme.backdrop);
   title.textContent = video.title;
+  title.title = video.title;
   meta.textContent = `${video.artist} / ${formatDuration(video.loopDuration)} / ${platformLabel(video.origin.platform)}`;
   eyebrow.textContent = index === 0 ? "Tonight's opener" : `Take ${index + 1}`;
   tags.replaceChildren(...video.tags.map(createTag));
