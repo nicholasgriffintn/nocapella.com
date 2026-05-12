@@ -314,6 +314,30 @@ iframe.video-media {
     transform 0.16s ease;
 }
 
+.reaction-button {
+  grid-template-rows: 1.32rem 0.72rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.08rem;
+}
+
+.reaction-button > [aria-hidden="true"] {
+  display: grid;
+  min-width: 1.5rem;
+  height: 1.32rem;
+  place-items: center;
+  font-size: 1.28rem;
+  line-height: 1;
+}
+
+.action-count {
+  min-width: 2.25rem;
+  color: rgba(255, 249, 239, 0.78);
+  font-size: 0.62rem;
+  line-height: 1;
+  text-align: center;
+}
+
 .icon-button:hover,
 .icon-button:focus-visible,
 .icon-button.is-on {

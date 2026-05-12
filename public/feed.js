@@ -1,3 +1,4 @@
+import { createReactionControls, hydrateReactionCounts } from "./feed-reactions.js";
 import { createKaraokeRenderer } from "./karaoke.js";
 
 const ACTIVE_THRESHOLD = 0.68;
@@ -10,6 +11,7 @@ export function mountKaraokeFeed({ feed, template, videos, onActiveVideoChange }
   let muted = false;
 
   feed.replaceChildren(...cards.map((card) => card.element));
+  hydrateReactionCounts(cards);
 
   function activate(element) {
     if (activeElement === element) return;
@@ -73,6 +75,8 @@ function createVideoCard(template, video, index) {
   const tags = element.querySelector(".video-tags");
   const muteToggle = element.querySelector(".mute-toggle");
   const replayButton = element.querySelector(".replay-button");
+  const reactionButtons = [...element.querySelectorAll(".reaction-button")];
+  const reactions = createReactionControls({ buttons: reactionButtons, video });
   const renderer = createKaraokeRenderer(element.querySelector(".karaoke-stage"));
   const media = createMedia(video);
 
@@ -83,7 +87,7 @@ function createVideoCard(template, video, index) {
   frame.style.setProperty("--video-accent", video.theme.accent);
   frame.style.setProperty("--video-backdrop", video.theme.backdrop);
   title.textContent = video.title;
-  meta.textContent = `${video.artist} / ${formatDuration(video.loopDuration)}`;
+  meta.textContent = `${video.artist} / ${formatDuration(video.loopDuration)} / ${platformLabel(video.origin.platform)}`;
   eyebrow.textContent = index === 0 ? "Tonight's opener" : `Take ${index + 1}`;
   tags.replaceChildren(...video.tags.map(createTag));
 
@@ -150,7 +154,8 @@ function createVideoCard(template, video, index) {
     },
   };
 
-  return { element, controller };
+  reactions.attach();
+  return { element, controller, video, reactions };
 }
 
 function createMedia(video) {
@@ -282,4 +287,10 @@ function formatDuration(seconds) {
   const minutes = Math.floor(safeSeconds / 60);
   const remainingSeconds = String(safeSeconds % 60).padStart(2, "0");
   return `${minutes}:${remainingSeconds}`;
+}
+
+function platformLabel(platform) {
+  if (platform === "youtube") return "YouTube";
+  if (platform === "tiktok") return "TikTok";
+  return "Original";
 }

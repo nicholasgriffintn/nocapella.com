@@ -7,14 +7,19 @@ const css = readFileSync("public/styles.css", "utf8");
 const app = readFileSync("public/app.js", "utf8");
 const arrays = readFileSync("public/arrays.js", "utf8");
 const feed = readFileSync("public/feed.js", "utf8");
+const feedReactions = readFileSync("public/feed-reactions.js", "utf8");
+const social = readFileSync("public/social.js", "utf8");
 const videoData = readFileSync("public/video-data.js", "utf8");
 const karaoke = readFileSync("public/karaoke.js", "utf8");
 const videos = JSON.parse(readFileSync("public/videos.json", "utf8"));
 const addVideo = readFileSync("scripts/add-video.js", "utf8");
 const elevenlabs = readFileSync("scripts/lib/elevenlabs.js", "utf8");
 const scriptVideos = readFileSync("scripts/lib/videos.js", "utf8");
+const tiktokScript = readFileSync("scripts/lib/tiktok.js", "utf8");
 const youtubeScript = readFileSync("scripts/lib/youtube.js", "utf8");
+const { getTikTokVideoId, isTikTokUrl } = require("../scripts/lib/tiktok");
 const { getYouTubeVideoId, isYouTubeUrl } = require("../scripts/lib/youtube");
+const reactions = readFileSync("src/reactions.js", "utf8");
 const worker = readFileSync("src/worker.js", "utf8");
 
 test("public page is a module-driven karaoke feed shell", () => {
@@ -107,8 +112,10 @@ test("add-video script calls ElevenLabs and updates the JSON library", () => {
   assert.match(addVideo, /ELEVENLABS_API_KEY/);
   assert.match(addVideo, /pnpm video:add \.\/clip\.mp4 --title/);
   assert.match(addVideo, /isYouTubeUrl\(sourceInput\)/);
+  assert.match(addVideo, /isTikTokUrl\(sourceInput\)/);
   assert.match(addVideo, /type: "youtube"/);
   assert.match(addVideo, /youtubeId/);
+  assert.match(addVideo, /platform: "tiktok"/);
   assert.match(elevenlabs, /https:\/\/api\.elevenlabs\.io\/v1\/speech-to-text/);
   assert.match(elevenlabs, /form\.append\("model_id", modelId\)/);
   assert.match(elevenlabs, /form\.append\("file", blob/);
@@ -116,6 +123,7 @@ test("add-video script calls ElevenLabs and updates the JSON library", () => {
   assert.match(scriptVideos, /copyVideoToPublic/);
   assert.match(scriptVideos, /buildKaraokeCues/);
   assert.match(scriptVideos, /word\.type !== "spacing"/);
+  assert.match(scriptVideos, /origin: normaliseOrigin\(origin\)/);
 });
 
 test("YouTube ingestion validates Shorts URLs and shells out safely", () => {
@@ -127,8 +135,42 @@ test("YouTube ingestion validates Shorts URLs and shells out safely", () => {
   assert.doesNotMatch(youtubeScript, /exec\(/);
 });
 
-test("worker still serves API requests before static assets", () => {
-  assert.match(worker, /url\.pathname === "\/api\/leaderboard"/);
-  assert.match(worker, /handleLeaderboardRequest\(request, env\)/);
+test("TikTok ingestion validates video URLs and shells out safely", () => {
+  assert.equal(
+    getTikTokVideoId("https://www.tiktok.com/@nocapella/video/7352143699876543210"),
+    "7352143699876543210"
+  );
+  assert.equal(getTikTokVideoId("https://vm.tiktok.com/ZGe123abc/"), "ZGe123abc");
+  assert.equal(isTikTokUrl("https://example.com/@nocapella/video/7352143699876543210"), false);
+  assert.match(tiktokScript, /execFileAsync\(\s*"yt-dlp"/);
+  assert.match(tiktokScript, /"--no-playlist"/);
+  assert.doesNotMatch(tiktokScript, /exec\(/);
+});
+
+test("feed exposes persisted social reactions without blocking playback", () => {
+  assert.match(html, /data-reaction="love"/);
+  assert.match(html, /data-reaction="sing"/);
+  assert.match(html, /data-reaction="share"/);
+  assert.match(feed, /hydrateReactionCounts\(cards\)/);
+  assert.match(feedReactions, /loadReactionCounts\(\)\.then/);
+  assert.match(feedReactions, /recordReaction\(video\.id, reaction\)/);
+  assert.match(feedReactions, /shareVideo\(video\)/);
+  assert.match(social, /const REACTION_ENDPOINT = "\/api\/reactions"/);
+  assert.match(social, /navigator\.share/);
+  assert.match(social, /navigator\.clipboard\.writeText/);
+});
+
+test("worker still serves reaction API requests before static assets", () => {
+  assert.match(worker, /url\.pathname === "\/api\/reactions"/);
+  assert.match(worker, /handleReactionsRequest\(request, env\)/);
   assert.match(worker, /env\.ASSETS\.fetch\(request\)/);
+  assert.doesNotMatch(worker, /leaderboard/i);
+});
+
+test("reaction API validates aggregate social writes", () => {
+  assert.match(reactions, /const VALID_REACTIONS = new Set\(\["love", "sing", "share"\]\)/);
+  assert.match(reactions, /INSERT INTO video_reactions/);
+  assert.match(reactions, /ON CONFLICT\(video_id, reaction\)/);
+  assert.match(reactions, /normalizeWhitespace\(value\)/);
+  assert.match(reactions, /\/\^\[a-z0-9_-\]\+\$\/i/);
 });

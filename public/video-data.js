@@ -44,11 +44,28 @@ function normaliseVideo(rawVideo, index) {
     title,
     artist,
     source,
+    origin: normaliseOrigin(rawVideo.origin, source),
     poster: typeof rawVideo.poster === "string" ? rawVideo.poster : "",
     loopDuration: finiteNumber(rawVideo.loopDuration, getLastCueEnd(cues)),
     tags: Array.isArray(rawVideo.tags) ? rawVideo.tags.map(String).slice(0, 4) : [],
     theme: normaliseTheme(rawVideo.theme),
     karaoke: { cues },
+  };
+}
+
+function normaliseOrigin(origin, source) {
+  if (origin && typeof origin === "object" && typeof origin.platform === "string") {
+    return {
+      platform: origin.platform.trim().toLowerCase().slice(0, 32),
+      sourceId: typeof origin.sourceId === "string" ? origin.sourceId.slice(0, 120) : "",
+      url: typeof origin.url === "string" ? origin.url.slice(0, 500) : "",
+    };
+  }
+
+  return {
+    platform: source.type,
+    sourceId: "",
+    url: "",
   };
 }
 

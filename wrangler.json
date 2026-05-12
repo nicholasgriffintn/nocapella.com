@@ -15,9 +15,8 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "nocapella-leaderboard",
-			"migrations_dir": "migrations",
-			"database_id": "d396a905-6222-4bee-b4ad-d6dd3e236e1b"
+			"database_name": "nocapella",
+			"migrations_dir": "migrations"
 		}
 	],
 	"observability": {
