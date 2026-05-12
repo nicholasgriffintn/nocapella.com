@@ -1,7 +1,7 @@
 'use strict';
 
 (function () {
-  const STORAGE_KEY = 'isaidooh:player-identity';
+  const STORAGE_KEY = 'nocapella:player-identity';
   const MAX_DISPLAY_NAME_LENGTH = 32;
   const PLAYER_ID_PREFIX = 'player-';
   const NAME_PREFIXES = [

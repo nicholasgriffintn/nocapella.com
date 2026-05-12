@@ -1,4 +1,4 @@
-# isaidooh.com 🎵
+# nocapella.com 🎵
 
 > A completely innocent puzzle website. Nothing suspicious here.
 
@@ -19,7 +19,7 @@ pnpm dev
 Scores are stored in Cloudflare D1. Create the database once, then add the returned `database_id` to `wrangler.json` if Wrangler requires it for your account:
 
 ```bash
-pnpm wrangler d1 create isaidooh-leaderboard
+pnpm wrangler d1 create nocapella-leaderboard
 pnpm db:migrate:remote
 ```
 
@@ -42,7 +42,7 @@ pnpm deploy
 
 ## Custom domain
 
-Point `isaidooh.com` to your Worker in the Cloudflare dashboard under **Workers & Pages → Custom Domains**.
+Point `nocapella.com` to your Worker in the Cloudflare dashboard under **Workers & Pages → Custom Domains**.
 
 ## Tech stack
 

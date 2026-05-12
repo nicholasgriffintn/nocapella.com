@@ -107,7 +107,7 @@ test("page renders a leaderboard backed by the API", () => {
 });
 
 test("browser stores a stable player identity with an editable display name", () => {
-  assert.match(playerIdentity, /STORAGE_KEY = 'isaidooh:player-identity'/);
+  assert.match(playerIdentity, /STORAGE_KEY = 'nocapella:player-identity'/);
   assert.match(playerIdentity, /NAME_PREFIXES = \[/);
   assert.match(playerIdentity, /NAME_NOUNS = \[/);
   assert.match(playerIdentity, /generateDisplayName/);

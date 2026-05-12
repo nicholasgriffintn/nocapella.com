@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "isaidooh",
+	"name": "nocapella",
 	"main": "src/worker.js",
 	"compatibility_date": "2026-04-21",
 	"workers_dev": false,
@@ -15,9 +15,8 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "isaidooh-leaderboard",
-			"migrations_dir": "migrations",
-			"database_id": "583e0b66-27c7-439c-a5ab-c34bea8f88f7"
+			"database_name": "nocapella-leaderboard",
+			"migrations_dir": "migrations"
 		}
 	],
 	"observability": {
