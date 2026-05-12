@@ -4,6 +4,7 @@ const { readFile, rm } = require("node:fs/promises");
 const { resolve } = require("node:path");
 const { optionString, parseArgs, requiredOption } = require("./lib/cli");
 const { transcribeVideo } = require("./lib/elevenlabs");
+const { downloadTikTokMedia, getTikTokVideoId, isTikTokUrl } = require("./lib/tiktok");
 const { downloadYouTubeMedia, getYouTubeVideoId, isYouTubeUrl } = require("./lib/youtube");
 const {
   addVideoToLibrary,
@@ -32,7 +33,7 @@ async function main() {
 
   if (!sourceInput) {
     throw new Error(
-      'Usage: pnpm video:add ./clip.mp4 --title "Song title" or pnpm video:add https://www.youtube.com/shorts/... --title "Song title"'
+      'Usage: pnpm video:add ./clip.mp4 --title "Song title" or pnpm video:add https://www.tiktok.com/@creator/video/... --title "Song title"'
     );
   }
 
@@ -56,6 +57,7 @@ async function main() {
       source: source.videoSource,
       poster: source.poster,
       copiedVideo: source.copiedVideo,
+      origin: source.origin,
       transcript,
       tags,
       theme: {
@@ -91,6 +93,38 @@ async function prepareSource(sourceInput, { id, publicDirectory, mimeType }) {
         youtubeId,
       },
       poster: `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`,
+      origin: {
+        platform: "youtube",
+        sourceId: youtubeId,
+        url: sourceInput,
+      },
+    };
+  }
+
+  if (isTikTokUrl(sourceInput)) {
+    const tiktokId = getTikTokVideoId(sourceInput);
+
+    console.log(`Downloading TikTok video ${tiktokId} for transcription...`);
+    const download = await downloadTikTokMedia(sourceInput);
+    const copiedVideo = await copyVideoToPublic({
+      sourcePath: download.sourcePath,
+      publicDirectory,
+      id,
+    });
+
+    return {
+      transcriptionPath: download.sourcePath,
+      tempDirectory: download.tempDirectory,
+      copiedVideo: {
+        ...copiedVideo,
+        mimeType: typeof mimeType === "string" && mimeType.trim() ? mimeType.trim() : copiedVideo.mimeType,
+      },
+      poster: "",
+      origin: {
+        platform: "tiktok",
+        sourceId: tiktokId,
+        url: sourceInput,
+      },
     };
   }
 
@@ -104,6 +138,11 @@ async function prepareSource(sourceInput, { id, publicDirectory, mimeType }) {
       mimeType: typeof mimeType === "string" && mimeType.trim() ? mimeType.trim() : copiedVideo.mimeType,
     },
     poster: "",
+    origin: {
+      platform: "local",
+      sourceId: "",
+      url: "",
+    },
   };
 }
 

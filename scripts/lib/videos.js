@@ -53,6 +53,7 @@ function buildVideoEntry({
   source,
   poster = "",
   copiedVideo,
+  origin,
   transcript,
   tags,
   theme,
@@ -76,6 +77,7 @@ function buildVideoEntry({
     title,
     artist,
     source: videoSource,
+    origin: normaliseOrigin(origin),
     poster,
     loopDuration: cues[cues.length - 1].end,
     tags,
@@ -87,6 +89,16 @@ function buildVideoEntry({
       languageCode: transcript.language_code || null,
       text: transcript.text || "",
     },
+  };
+}
+
+function normaliseOrigin(origin) {
+  if (!origin || typeof origin !== "object") return null;
+
+  return {
+    platform: textOr(origin.platform, "local").slice(0, 32),
+    sourceId: textOr(origin.sourceId, "").slice(0, 120),
+    url: textOr(origin.url, "").slice(0, 500),
   };
 }
 
@@ -153,6 +165,10 @@ function slugifyTitle(value) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")
     .slice(0, 72);
+}
+
+function textOr(value, fallback) {
+  return typeof value === "string" && value.trim() ? value.trim() : fallback;
 }
 
 module.exports = {
